@@ -81,6 +81,9 @@ Machine page 45/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 
 Machine page 46/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
 MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 110 failed= 0 failed_sample= 
 Verified individual machines: 290
+Hall-Navi requests unavailable: HTTPError('403 Client Error: Forbidden for url: https://hall-navi.com/hole_view?ec=event&hid=326082200000005010')
+Hall-Navi Chromium did not expose the target date.
+Slo-Map did not contain an exact target-date event block.
 Collected 110 positive machines for 2026-12-03
 【アイランド足利店｜2026-12-03 前日プラス台】
 【取材名・イベント（特定日）】
