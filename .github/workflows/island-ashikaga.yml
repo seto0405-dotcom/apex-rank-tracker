@@ -75,6 +75,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Update Island Ashikaga daily positive machines"
+            git pull --rebase origin main
             git push
           fi
 
