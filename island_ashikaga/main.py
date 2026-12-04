@@ -310,34 +310,124 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
 
 
 def fetch_event_info(target_date: str) -> tuple[list[str], str]:
-    """Read the target day's published event/coverage labels from Hall-Navi."""
+    """Read event/coverage labels with browser and independent-source fallbacks."""
     event_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
-    response = requests.get(event_url, headers=HEADERS, timeout=30)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.content, "html.parser")
-    page_text = soup.get_text("\n", strip=True)
-    lines = [re.sub(r"\s+", " ", line).strip() for line in page_text.splitlines()]
-    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\s*[(（].*[)）])?$")
-    start_index = next(
-        (i for i, line in enumerate(lines) if date_pattern.match(line)),
-        None,
-    )
-    if start_index is None:
-        return [], event_url
+    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\\s*[(（].*[)）])?$")
 
-    events: list[str] = []
-    for line in lines[start_index + 1:]:
-        if re.match(r"^\d{1,2}/\d{1,2}(?:\s*[(（].*[)）])?$", line):
-            break
-        if not line or line in events:
-            continue
-        if line.startswith(("店舗HP", "住所", "電話", "パチンコ台数", "スロット台数")):
-            break
-        if len(line) <= 100:
-            events.append(line)
-    return events, event_url
+    def parse_hall_navi(html: str) -> list[str]:
+        soup = BeautifulSoup(html, "html.parser")
+        lines = [
+            re.sub(r"\\s+", " ", line).strip()
+            for line in soup.get_text("\\n", strip=True).splitlines()
+        ]
+        start_index = next(
+            (i for i, line in enumerate(lines) if date_pattern.match(line)),
+            None,
+        )
+        if start_index is None:
+            return []
+        events: list[str] = []
+        for line in lines[start_index + 1:]:
+            if re.match(r"^\\d{1,2}/\\d{1,2}(?:\\s*[(（].*[)）])?$", line):
+                break
+            if not line or line in events:
+                continue
+            if line.startswith(("店舗HP", "住所", "電話", "パチンコ台数", "スロット台数")):
+                break
+            if len(line) <= 100 and (
+                "取材" in line or "来店" in line or "イベント" in line
+                or "特定日" in line or "旧イベ" in line
+            ):
+                events.append(line)
+        return events
+
+    # First try the normal lightweight request.
+    try:
+        response = requests.get(event_url, headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        events = parse_hall_navi(response.text)
+        if events:
+            print("Event source: Hall-Navi requests")
+            return events, event_url
+    except Exception as exc:
+        print("Hall-Navi requests unavailable:", repr(exc))
+
+    # Hall-Navi sometimes blocks requests (403); retry with a real Chromium session.
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+            try:
+                context = browser.new_context(
+                    locale="ja-JP",
+                    timezone_id="Asia/Tokyo",
+                    user_agent=HEADERS["User-Agent"],
+                    extra_http_headers={"Accept-Language": HEADERS["Accept-Language"]},
+                )
+                page = context.new_page()
+                page.goto(event_url, wait_until="domcontentloaded", timeout=60000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=12000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(1800)
+                events = parse_hall_navi(page.content())
+                if events:
+                    print("Event source: Hall-Navi Chromium")
+                    return events, event_url
+                print("Hall-Navi Chromium did not expose the target date.")
+            finally:
+                browser.close()
+    except Exception as exc:
+        print("Hall-Navi Chromium unavailable:", repr(exc))
+
+    # Independent fallback: Slo-Map. Only accept a page that explicitly contains
+    # the exact target date, to avoid accidentally using today's schedule.
+    slo_url = f"https://slo-map.com/halls/2923?date={target_date}"
+    try:
+        response = requests.get(
+            slo_url,
+            headers={
+                **HEADERS,
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                              "AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/131.0.0.0 Safari/537.36",
+            },
+            timeout=30,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        text = soup.get_text("\\n", strip=True)
+        full_date = f"{target.year}/{target.month}/{target.day}"
+        lines = [re.sub(r"\\s+", " ", line).strip() for line in text.splitlines()]
+        marker = next(
+            (i for i, line in enumerate(lines)
+             if full_date in line and "イベントが予定されています" in line),
+            None,
+        )
+        if marker is not None:
+            events = []
+            for line in lines[marker + 1:marker + 18]:
+                if not line or line in ("おすすめ", "英語取材", "旧イベ"):
+                    continue
+                cleaned = re.sub(r"[A-Z]ランク$", "", line).strip()
+                cleaned = re.sub(r"^[A-Z]$", "", cleaned).strip()
+                if (
+                    cleaned and len(cleaned) <= 100
+                    and any(word in cleaned for word in
+                            ("取材", "来店", "イベント", "旧イベ", "特定日"))
+                ):
+                    if cleaned not in events:
+                        events.append(cleaned)
+            if events:
+                print("Event source: Slo-Map")
+                return events, slo_url
+        print("Slo-Map did not contain an exact target-date event block.")
+    except Exception as exc:
+        print("Slo-Map fallback unavailable:", repr(exc))
+
+    raise RuntimeError(f"{target_date}の取材・イベント情報を取得できませんでした。")
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
     """Count recorded positive days in the 30 calendar days ending target_date."""
