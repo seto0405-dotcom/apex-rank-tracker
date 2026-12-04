@@ -67,7 +67,15 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
                 },
             )
             page = context.new_page()
-            page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
+            response = page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
+            html_before_click = page.content()
+            print(
+                "MinRepo Chromium detail diagnostic:",
+                "status=", response.status if response else None,
+                "url=", page.url,
+                "html_bytes=", len(html_before_click.encode("utf-8")),
+                "html_preview=", re.sub(r"\\s+", " ", html_before_click)[:600],
+            )
 
             # MinRepo's own link click is intentionally used instead of directly
             # requesting ?kishu=all; the direct request returns an empty body in CI.
