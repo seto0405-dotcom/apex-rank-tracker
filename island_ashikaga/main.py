@@ -11,7 +11,8 @@ import requests
 from bs4 import BeautifulSoup
 
 JST = timezone(timedelta(hours=9))
-# Data source: MinRepo daily report list for Island Ashikaga.\nREPORT_LIST_URL = "https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/"
+# Data source: MinRepo daily report list for Island Ashikaga.
+REPORT_LIST_URL = "https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/"
 OUT_DIR = Path("island_ashikaga/output")
 HISTORY_DIR = Path("island_ashikaga/history")
 EXCLUDE_KEYWORDS = ("ジャグラー", "沖ドキ")
