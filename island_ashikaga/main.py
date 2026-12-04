@@ -406,12 +406,11 @@ def main() -> None:
         event_items = []
         event_source_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
         event_status = f"取得できず（{event_error}）"
-    event_display = event_items or [f"掲載情報なし（{event_status}）"]
+    event_display = event_items or ["掲載情報なし"]
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
-        "【当日のイベント・取材】",
+        "【取材名・イベント（特定日）】",
         *[f"・{item}" for item in event_display],
-        f"※イベント情報元：ホールナビ（{event_source_url}）",
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
         "※過去30日回数は、保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
         "",
@@ -442,9 +441,8 @@ def main() -> None:
     md_lines = [
         f"# アイランド足利店｜{target} 前日プラス台",
         "",
-        "## 当日のイベント・取材",
-        *([f"- [{item}]({event_source_url})" for item in event_items] if event_items else [f"- {event_display[0]}"]),
-        f"- 情報元：[ホールナビ]({event_source_url})",
+        "## 取材名・イベント（特定日）",
+        *[f"- {item}" for item in event_display],
         "",
         "- 差枚プラスのみ／ジャグラー・沖ドキ除外",
         "- 過去30日回数は保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
