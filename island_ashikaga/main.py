@@ -92,7 +92,9 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                 names = query.get("kishu", [])
                 if names and names[0].strip().lower() != "all":
                     machine = names[0].strip()
-                    if machine:
+                    # The report footer also links to suffix summaries (0-9, z).
+                    # They are not machine categories and must not enter the report.
+                    if machine and not re.fullmatch(r"(?:\\d+|z)", machine, re.IGNORECASE):
                         links[machine] = full_url
 
             print(
@@ -112,33 +114,49 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                 if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
                     continue
                 try:
-                    response = page.goto(
-                        machine_url, wait_until="domcontentloaded", timeout=45000
-                    )
-                    if response and response.status >= 400:
-                        raise RuntimeError(f"HTTP {response.status}")
-                    page.wait_for_timeout(250)
-                    machine_soup = BeautifulSoup(page.content(), "html.parser")
                     machine_rows = 0
-                    for table in machine_soup.find_all("table"):
-                        for tr in table.find_all("tr"):
-                            cells = tr.find_all(["td", "th"])
-                            if len(cells) < 4:
-                                continue
-                            number = parse_int(cells[0].get_text(" ", strip=True))
-                            diff = parse_int(cells[1].get_text(" ", strip=True))
-                            if number is None or diff is None or not (100 <= number <= 999):
-                                continue
-                            machine_rows += 1
-                            parsed_count += 1
-                            if diff > 0:
-                                matches.append({
-                                    "machine": machine,
-                                    "number": number,
-                                    "diff": diff,
-                                })
+                    last_error = None
+                    for attempt in range(1, 4):
+                        try:
+                            response = page.goto(
+                                machine_url, wait_until="domcontentloaded", timeout=45000
+                            )
+                            if response and response.status >= 400:
+                                raise RuntimeError(f"HTTP {response.status}")
+                            page.wait_for_timeout(800 if attempt == 1 else 1500)
+                            machine_soup = BeautifulSoup(page.content(), "html.parser")
+                            found_rows = []
+                            for table in machine_soup.find_all("table"):
+                                for tr in table.find_all("tr"):
+                                    cells = tr.find_all(["td", "th"])
+                                    if len(cells) < 4:
+                                        continue
+                                    number = parse_int(cells[0].get_text(" ", strip=True))
+                                    diff = parse_int(cells[1].get_text(" ", strip=True))
+                                    if number is None or diff is None or not (100 <= number <= 999):
+                                        continue
+                                    found_rows.append((number, diff))
+                            if found_rows:
+                                machine_rows = len(found_rows)
+                                for number, diff in found_rows:
+                                    parsed_count += 1
+                                    if diff > 0:
+                                        matches.append({
+                                            "machine": machine,
+                                            "number": number,
+                                            "diff": diff,
+                                        })
+                                break
+                            last_error = RuntimeError("台別テーブル0件")
+                        except Exception as attempt_error:
+                            last_error = attempt_error
+                            print(
+                                f"Retry {attempt}/3 for {machine}:",
+                                repr(attempt_error),
+                            )
+                        page.wait_for_timeout(1200 * attempt)
                     if machine_rows == 0:
-                        raise RuntimeError("台別テーブル0件")
+                        raise last_error or RuntimeError("台別テーブル0件")
                     print(
                         f"Machine page {index}/{len(links)}: {machine} "
                         f"rows={machine_rows}"
