@@ -308,6 +308,38 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
     return rows, report_url + "（ブラウザで機種別ページを個別取得）"
 
 
+
+def fetch_event_info(target_date: str) -> tuple[list[str], str]:
+    """Read the target day's published coverage/event schedule from Hall-Navi."""
+    event_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
+    target = datetime.strptime(target_date, "%Y-%m-%d").date()
+    date_label = f"{target.month}/{target.day}"
+    response = requests.get(event_url, headers=HEADERS, timeout=30)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, "html.parser")
+    page_text = soup.get_text("\\n", strip=True)
+    section_marker = "過去スケジュール"
+    if section_marker not in page_text:
+        raise RuntimeError("Hall-Naviの過去スケジュール欄が見つかりません")
+    schedule = page_text.split(section_marker, 1)[1]
+    lines = [re.sub(r"\\s+", " ", line).strip() for line in schedule.splitlines()]
+    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\\s*[(（].*[)）])?$")
+    start = next((i for i, line in enumerate(lines) if date_pattern.match(line)), None)
+    if start is None:
+        return [], event_url
+    events = []
+    for line in lines[start + 1:]:
+        if re.match(r"^\\d{1,2}/\\d{1,2}(?:\\s*[(（].*[)）])?$", line):
+            break
+        if not line or line in events:
+            continue
+        if line.startswith(("店舗HP", "住所", "電話", "パチンコ台数", "スロット台数")):
+            break
+        events.append(line)
+    # Keep the section strictly to event/coverage labels; avoid unrelated page text.
+    events = [item for item in events if len(item) <= 100]
+    return events, event_url
+
 def read_history_count(machine: str, number: int, target_date: str) -> int:
     """Count recorded positive days in the 30 calendar days ending target_date."""
     end_date = datetime.strptime(target_date, "%Y-%m-%d").date()
@@ -368,8 +400,19 @@ def main() -> None:
             })
 
     target_day_label = datetime.strptime(target, "%Y-%m-%d").strftime("%-m/%-d")
+    try:
+        event_items, event_source_url = fetch_event_info(target)
+        event_status = "取得済み"
+    except Exception as event_error:
+        event_items = []
+        event_source_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
+        event_status = f"取得できず（{event_error}）"
+    event_display = event_items or [f"掲載情報なし（{event_status}）"]
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
+        "【当日のイベント・取材】",
+        *[f"・{item}" for item in event_display],
+        f"※イベント情報元：ホールナビ（{event_source_url}）",
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
         "※過去30日回数は、保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
         "",
@@ -399,6 +442,10 @@ def main() -> None:
     # Markdown report uses the data date as the clickable link label.
     md_lines = [
         f"# アイランド足利店｜{target} 前日プラス台",
+        "",
+        "## 当日のイベント・取材",
+        *[f"- {item}" for item in event_display],
+        f"- 情報元：[ホールナビ]({event_source_url})",
         "",
         "- 差枚プラスのみ／ジャグラー・沖ドキ除外",
         "- 過去30日回数は保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
