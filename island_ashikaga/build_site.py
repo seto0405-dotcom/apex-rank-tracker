@@ -31,9 +31,13 @@ article li{margin:0;padding:13px 15px;background:#f8fafc;border:1px solid var(--
 .machine-number{font-size:16px;font-weight:750;color:var(--ink)}
 .machine-diff{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .machine-count{font-size:12px;color:var(--muted);background:#eaf1f8;border-radius:999px;padding:3px 9px}
-.history-links{display:flex;flex-wrap:wrap;gap:6px}
-.history-month-break{flex-basis:100%;height:0}
-.history-links a{display:inline-block;padding:4px 9px;border:1px solid #dbe5f2;border-radius:7px;background:#fff;font-size:13px;font-weight:650;line-height:1.4;white-space:nowrap}
+.history-links{display:grid;gap:8px}
+.history-month-group{display:flex;align-items:flex-start;gap:10px}
+.history-month-label{flex:0 0 42px;padding-top:4px;color:var(--muted);font-size:12px;font-weight:750}
+.history-month-dates{display:flex;flex:1;flex-wrap:wrap;gap:6px}
+.history-links a{display:inline-block;min-width:42px;padding:5px 10px;border:1px solid #dbe5f2;border-radius:8px;background:#fff;color:var(--accent);font-size:13px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
+.history-links a:hover{border-color:var(--accent);background:#eff6ff;text-decoration:none}
+@media(max-width:600px){.history-month-group{gap:7px}.history-month-label{flex-basis:36px}.history-links a{min-width:40px;padding:5px 8px}}
 article a{overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:600px){header{padding:24px 16px}.panel{padding:17px}.report-list{grid-template-columns:1fr 1fr}}
 """
@@ -65,19 +69,28 @@ def main() -> None:
         def render_machine(match: re.Match[str]) -> str:
             number, diff, count, history = match.groups()
             links = re.findall(r'<a\s+href="([^"]+)"[^>]*>(.*?)</a>', history)
-            date_items = []
-            previous_month = None
+            month_groups = []
             for url, label in links:
-                month_match = re.match(r"\s*(\d{1,2})/", re.sub(r"<[^>]+>", "", label))
-                current_month = month_match.group(1) if month_match else None
-                if previous_month is not None and current_month is not None and current_month != previous_month:
-                    date_items.append('<span class="history-month-break" aria-hidden="true"></span>')
-                date_items.append(
-                    f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+                plain_label = re.sub(r"<[^>]+>", "", label).strip()
+                month_match = re.match(r"(\d{1,2})/(\d{1,2})", plain_label)
+                if month_match:
+                    month, day_number = month_match.groups()
+                    display_label = f"{int(day_number)}日"
+                    if not month_groups or month_groups[-1][0] != month:
+                        month_groups.append((month, []))
+                else:
+                    month = "その他"
+                    display_label = plain_label
+                    if not month_groups or month_groups[-1][0] != month:
+                        month_groups.append((month, []))
+                month_groups[-1][1].append(
+                    f'<a href="{url}" target="_blank" rel="noopener">{display_label}</a>'
                 )
-                if current_month is not None:
-                    previous_month = current_month
-            dates = "".join(date_items)
+            dates = "".join(
+                f'<div class="history-month-group"><span class="history-month-label">{month}月</span>'
+                f'<div class="history-month-dates">{"".join(items)}</div></div>'
+                for month, items in month_groups
+            )
             return (
                 '<li><div class="machine-summary">'
                 f'<span class="machine-number">{number}</span>'
