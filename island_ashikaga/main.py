@@ -107,7 +107,7 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                     if names and names[0].strip().lower() != "all":
                         machine = names[0].strip()
                         # Exclude numeric suffix pages (0-9) and the z suffix.
-                        if machine and not re.fullmatch(r"(?:\\d+|z)", machine, re.IGNORECASE):
+                        if machine and not (machine.isdigit() or machine.lower() == "z"):
                             links[machine] = full_url
                 if len(links) >= 20:
                     break
@@ -123,6 +123,39 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                 raise RuntimeError(
                     f"ブラウザで機種別リンクを取得できません（{len(links)}件）。"
                 )
+
+            # The main report also contains one-machine "variety" rows.
+            # These machines do not have their own ?kishu= category page.
+            variety_rows = 0
+            for table in detail_soup.find_all("table"):
+                header = " ".join(
+                    cell.get_text(" ", strip=True)
+                    for cell in table.find_all("tr")[:2]
+                )
+                if not all(label in header for label in ("機種", "台番", "差枚")):
+                    continue
+                for tr in table.find_all("tr"):
+                    cells = tr.find_all(["td", "th"])
+                    if len(cells) < 5:
+                        continue
+                    machine = cells[0].get_text(" ", strip=True)
+                    number = parse_int(cells[1].get_text(" ", strip=True))
+                    diff = parse_int(cells[2].get_text(" ", strip=True))
+                    if not machine or number is None or diff is None:
+                        continue
+                    if not (100 <= number <= 999):
+                        continue
+                    if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
+                        continue
+                    variety_rows += 1
+                    parsed_count += 1
+                    if diff > 0:
+                        matches.append({
+                            "machine": machine,
+                            "number": number,
+                            "diff": diff,
+                        })
+            print("MinRepo variety rows:", variety_rows)
 
             failed: list[str] = []
             for index, (machine, machine_url) in enumerate(links.items(), start=1):
