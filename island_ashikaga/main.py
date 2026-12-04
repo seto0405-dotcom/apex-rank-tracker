@@ -572,7 +572,7 @@ def main() -> None:
         "",
         "#\u30A2\u30A4\u30E9\u30F3\u30C9\u8DB3\u5229\u5E97 #\u30D1\u30C1\u30B9\u30ED #\u5DEE\u679A",
     ])
-    x_post_path.write_text("\\n".join(x_lines) + "\\n", encoding="utf-8")
+    x_post_path.write_text("\n".join(x_lines) + "\n", encoding="utf-8")
     print(f"X post draft created: {x_post_path}")
 
     print(f"Collected {len(rows)} positive machines for {target}")
