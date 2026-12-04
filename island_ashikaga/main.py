@@ -287,7 +287,7 @@ def save_history(rows: list[dict], target_date: str) -> None:
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
     path = HISTORY_DIR / f"{target_date}.csv"
     with path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff"])
+        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff"], extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
