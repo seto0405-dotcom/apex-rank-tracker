@@ -546,6 +546,35 @@ def main() -> None:
     md_lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
+    # Create a short X post draft for manual review and posting.
+    x_post_path = OUT_DIR / f"{target}-x-post.txt"
+    report_page_url = (
+        f"https://github.com/slot-data-jp/slot-performance-tracker/blob/main/"
+        f"island_ashikaga/output/{target}.md"
+    )
+    top_rows = rows[:3]
+    x_lines = [
+        f"\uD83D\uDCCA\u3010{target_day_label} \u30A2\u30A4\u30E9\u30F3\u30C9\u8DB3\u5229\u5E97 \u5DEE\u679A\u30D7\u30E9\u30B9\u3011",
+        "",
+    ]
+    medals = ["\uD83E\uDD47", "\uD83E\uDD48", "\uD83E\uDD49"]
+    for index, row in enumerate(top_rows):
+        machine_name = row["machine"].replace("Lパチスロ", "").replace("スマスロ ", "")
+        x_lines.append(
+            f"{medals[index]} {machine_name} {row['number']}番台 +{row['diff']:,}枚"
+        )
+    x_lines.extend([
+        "",
+        f"\uD83D\uDCCC \u5DEE\u679A\u30D7\u30E9\u30B9\u306F\u5408\u8A08{len(rows)}\u53F0",
+        "\u203B\u8ABF\u67FB\u5BFE\u8C61\u6A5F\u7A2E\u306E\u307F\uFF08\u30B8\u30E3\u30B0\u30E9\u30FC\u30FB\u6C96\u30C9\u30AD\u9664\u5916\uFF09",
+        "\u25BC\u5168\u53F0\u30C7\u30FC\u30BF",
+        report_page_url,
+        "",
+        "#\u30A2\u30A4\u30E9\u30F3\u30C9\u8DB3\u5229\u5E97 #\u30D1\u30C1\u30B9\u30ED #\u5DEE\u679A",
+    ])
+    x_post_path.write_text("\\n".join(x_lines) + "\\n", encoding="utf-8")
+    print(f"X post draft created: {x_post_path}")
+
     print(f"Collected {len(rows)} positive machines for {target}")
     print(txt_path.read_text(encoding="utf-8"))
 
