@@ -43,6 +43,11 @@ jobs:
           set -o pipefail
           python island_ashikaga/main.py 2>&1 | tee island_ashikaga/output/latest-run.log
 
+      - name: Backfill missing history for the previous 29 days
+        run: |
+          set -o pipefail
+          python island_ashikaga/backfill_history.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
+
       - name: Commit report, history, and diagnostic log
         if: always()
         run: |
