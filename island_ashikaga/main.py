@@ -443,7 +443,7 @@ def main() -> None:
         f"# アイランド足利店｜{target} 前日プラス台",
         "",
         "## 当日のイベント・取材",
-        *[f"- [{item}]({event_source_url})" for item in event_items] if event_items else [f"- {event_display[0]}"],
+        *([f"- [{item}]({event_source_url})" for item in event_items] if event_items else [f"- {event_display[0]}"]),
         f"- 情報元：[ホールナビ]({event_source_url})",
         "",
         "- 差枚プラスのみ／ジャグラー・沖ドキ除外",
