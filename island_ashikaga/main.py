@@ -548,8 +548,10 @@ def main() -> None:
 
     # Create a short X post draft for manual review and posting.
     x_post_path = OUT_DIR / f"{target}-x-post.txt"
-    # X cannot attach a hyperlink to label text, so use the direct MinRepo report URL.
-    report_page_url = report_url
+    report_page_url = (
+        f"https://github.com/slot-data-jp/slot-performance-tracker/blob/main/"
+        f"island_ashikaga/output/{target}.md"
+    )
     top_rows = rows[:3]
     x_lines = [
         f"\U0001F4CA\u3010{target_day_label} \u30A2\u30A4\u30E9\u30F3\u30C9\u8DB3\u5229\u5E97 \u5DEE\u679A\u30D7\u30E9\u30B9\u3011",
