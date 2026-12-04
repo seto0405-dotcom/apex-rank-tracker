@@ -36,6 +36,11 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
     client = session or requests
     response = client.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
+    if not response.content.strip():
+        raise RuntimeError(
+            f"みんレポが空のページを返しました（status={response.status_code}）。"
+            "個別台データの自動取得がアクセス制限されている可能性があります。"
+        )
     print(
         "MinRepo HTTP diagnostic:",
         "url=", response.url,
@@ -64,33 +69,6 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
         "公開後の再実行が必要です。"
     )
 
-
-def get_reader_text(url: str) -> str:
-    """Fetch a page through Jina Reader when the origin returns an empty body."""
-    reader_url = "https://r.jina.ai/" + url
-    response = requests.get(
-        reader_url,
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "IslandAshikagaDailyBot/1.0",
-        },
-        timeout=90,
-    )
-    response.raise_for_status()
-    payload = response.json()
-    text = payload.get("data", {}).get("content", "")
-    if not text.strip():
-        raise RuntimeError(
-            "Jina Reader returned no data.content: "
-            f"status={response.status_code}, response={response.text[:1000]}"
-        )
-    return text
-
-
-def markdown_cell(value: str) -> str:
-    value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
-    value = re.sub(r"[*_\`]", "", value)
-    return value.strip()
 
 def collect_rows(target_date: str) -> tuple[list[dict], str]:
     # Keep cookies between the report-list, report-detail, and all-machine requests.
