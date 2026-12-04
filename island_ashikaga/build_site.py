@@ -24,7 +24,15 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .report-link strong{display:block;font-size:17px}.report-link span{font-size:13px;color:var(--muted)}
 nav{margin:0 0 16px}.back{display:inline-block;padding:8px 12px;border-radius:9px;background:#e8efff}
 article h1{font-size:24px;line-height:1.4}article h2{margin-top:28px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-article h3{font-size:18px;margin-top:22px}article ul{padding-left:1.4em}article li{margin:7px 0}
+article h3{font-size:18px;margin-top:22px}
+article ul{list-style:none;padding:0;display:grid;gap:10px}
+article li{margin:0;padding:13px 15px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+.machine-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
+.machine-number{font-size:16px;font-weight:750;color:var(--ink)}
+.machine-diff{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.machine-count{font-size:12px;color:var(--muted);background:#eaf1f8;border-radius:999px;padding:3px 9px}
+.history-links{display:flex;flex-wrap:wrap;gap:6px}
+.history-links a{display:inline-block;padding:4px 9px;border:1px solid #dbe5f2;border-radius:7px;background:#fff;font-size:13px;font-weight:650;line-height:1.4;white-space:nowrap}
 article a{overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:600px){header{padding:24px 16px}.panel{padding:17px}.report-list{grid-template-columns:1fr 1fr}}
 """
@@ -48,6 +56,27 @@ def main() -> None:
         raw = path.read_text(encoding="utf-8")
         positive_count = len(re.findall(r"(?m)^- .*?番台\s+[+＋]?\d[\d,]*枚", raw))
         html = markdown.markdown(raw, extensions=["tables", "sane_lists"])
+        # 台番号・差枚・過去30日の回数を分け、履歴日付を押しやすいチップ表示にする
+        machine_row = re.compile(
+            r'<li>(\\d+番台) ([+＋][\\d,]+枚)　（過去30日で(\\d+)回プラス差枚 (.*?)）</li>',
+            re.DOTALL,
+        )
+        def render_machine(match: re.Match[str]) -> str:
+            number, diff, count, history = match.groups()
+            links = re.findall(r'<a\\s+href="([^"]+)"[^>]*>(.*?)</a>', history)
+            dates = "".join(
+                f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+                for url, label in links
+            )
+            return (
+                '<li><div class="machine-summary">'
+                f'<span class="machine-number">{number}</span>'
+                f'<span class="machine-diff">{diff}</span>'
+                f'<span class="machine-count">過去30日・{count}回プラス</span>'
+                '</div>'
+                f'<div class="history-links">{dates}</div></li>'
+            )
+        html = machine_row.sub(render_machine, html)
         report_body = f"""<header><div class="wrap"><h1>アイランド足利店</h1><p>差枚プラス台レポート</p></div></header>
 <main><nav><a class="back" href="../index.html">← 日付一覧へ戻る</a></nav>
 <section class="panel"><div class="meta">{pretty}</div><article>{html}</article></section></main>
