@@ -32,6 +32,7 @@ article li{margin:0;padding:13px 15px;background:#f8fafc;border:1px solid var(--
 .machine-diff{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .machine-count{font-size:12px;color:var(--muted);background:#eaf1f8;border-radius:999px;padding:3px 9px}
 .history-links{display:flex;flex-wrap:wrap;gap:6px}
+.history-month-break{flex-basis:100%;height:0}
 .history-links a{display:inline-block;padding:4px 9px;border:1px solid #dbe5f2;border-radius:7px;background:#fff;font-size:13px;font-weight:650;line-height:1.4;white-space:nowrap}
 article a{overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:600px){header{padding:24px 16px}.panel{padding:17px}.report-list{grid-template-columns:1fr 1fr}}
@@ -64,10 +65,19 @@ def main() -> None:
         def render_machine(match: re.Match[str]) -> str:
             number, diff, count, history = match.groups()
             links = re.findall(r'<a\s+href="([^"]+)"[^>]*>(.*?)</a>', history)
-            dates = "".join(
-                f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
-                for url, label in links
-            )
+            date_items = []
+            previous_month = None
+            for url, label in links:
+                month_match = re.match(r"\s*(\d{1,2})/", re.sub(r"<[^>]+>", "", label))
+                current_month = month_match.group(1) if month_match else None
+                if previous_month is not None and current_month is not None and current_month != previous_month:
+                    date_items.append('<span class="history-month-break" aria-hidden="true"></span>')
+                date_items.append(
+                    f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+                )
+                if current_month is not None:
+                    previous_month = current_month
+            dates = "".join(date_items)
             return (
                 '<li><div class="machine-summary">'
                 f'<span class="machine-number">{number}</span>'
