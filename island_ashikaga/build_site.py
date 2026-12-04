@@ -58,12 +58,12 @@ def main() -> None:
         html = markdown.markdown(raw, extensions=["tables", "sane_lists"])
         # 台番号・差枚・過去30日の回数を分け、履歴日付を押しやすいチップ表示にする
         machine_row = re.compile(
-            r'<li>(\\d+番台) ([+＋][\\d,]+枚)　（過去30日で(\\d+)回プラス差枚 (.*?)）</li>',
+            r'<li>(\d+番台) ([+＋][\d,]+枚)　（過去30日で(\d+)回プラス差枚 (.*?)）</li>',
             re.DOTALL,
         )
         def render_machine(match: re.Match[str]) -> str:
             number, diff, count, history = match.groups()
-            links = re.findall(r'<a\\s+href="([^"]+)"[^>]*>(.*?)</a>', history)
+            links = re.findall(r'<a\s+href="([^"]+)"[^>]*>(.*?)</a>', history)
             dates = "".join(
                 f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
                 for url, label in links
