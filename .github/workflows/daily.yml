@@ -2,12 +2,12 @@ name: Daily Apex ranked distribution
 
 on:
   schedule:
-    # 00:05 Japan time (UTC 15:05 on the previous day)
     - cron: "5 15 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: apex-rank-tracker-main
+  cancel-in-progress: false
 
 jobs:
   collect:
