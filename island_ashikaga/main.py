@@ -334,17 +334,28 @@ def read_manual_event_info(target_date: str) -> list[str]:
 
 
 
-def get_pworld_new_slot_machines() -> list[str] | None:
-    """Read P-WORLD's new-machine badges from the slot section only.
+def get_pworld_slot_inventory() -> tuple[dict[str, int], list[str], str] | None:
+    """Read slot machine counts and new-machine badges from P-WORLD.
 
-    None means the source could not be checked; an empty list means no
-    new-machine badge was shown on the page.
+    Counts from repeated rows are added together (for example, separate
+    lending-rate sections). None means the page could not be checked.
     """
     url = "https://www.p-world.co.jp/tochigi/island-ashikaga.htm"
     try:
         response = requests.get(url, headers=HEADERS, timeout=30)
         response.raise_for_status()
         soup = BeautifulSoup(response.content, "html.parser")
+
+        updated_date = datetime.now(JST).date().isoformat()
+        page_text = soup.get_text(" ", strip=True)
+        updated_match = re.search(
+            r"最終更新日\\s*[＜<]?\\s*(20\\d{2})/(\\d{1,2})/(\\d{1,2})",
+            page_text,
+        )
+        if updated_match:
+            year, month, day = map(int, updated_match.groups())
+            updated_date = datetime(year, month, day).date().isoformat()
+
         slot_heading = None
         for image in soup.find_all("img"):
             alt = (image.get("alt") or "").strip()
@@ -354,33 +365,93 @@ def get_pworld_new_slot_machines() -> list[str] | None:
         if slot_heading is None:
             raise RuntimeError("P-WORLDのスロット機種欄を検出できません")
 
-        names: list[str] = []
-        for badge in slot_heading.find_all_next("img"):
-            if (badge.get("alt") or "").strip() != "新台":
+        inventory: dict[str, int] = {}
+        new_badges: list[str] = []
+        for item in slot_heading.find_all_next("li"):
+            anchors = item.find_all("a", href=True)
+            if not anchors:
                 continue
-            item = badge.find_parent("li")
-            if item is None:
-                parent = badge.parent
-                for _ in range(4):
-                    if parent is None:
-                        break
-                    if parent.find("a"):
-                        item = parent
-                        break
-                    parent = parent.parent
-            if item is None:
+            text = re.sub(r"\\s+", " ", item.get_text(" ", strip=True))
+            count_match = re.search(r"(\\d+)\\s*台", text)
+            if not count_match:
                 continue
-            for anchor in item.find_all("a", href=True):
-                name = re.sub(r"\\s+", " ", anchor.get_text(" ", strip=True)).strip()
-                if name and name not in names:
-                    names.append(name)
-                    break
-        print(f"P-WORLD new slot machine badges: {len(names)}")
-        return names
+            name = re.sub(r"\\s+", " ", anchors[0].get_text(" ", strip=True)).strip()
+            if not name or name in {"機種情報", "スロット機種"}:
+                continue
+            count = int(count_match.group(1))
+            inventory[name] = inventory.get(name, 0) + count
+            if any((img.get("alt") or "").strip() == "新台" for img in item.find_all("img")):
+                if name not in new_badges:
+                    new_badges.append(name)
+
+        if not inventory:
+            raise RuntimeError("P-WORLDのスロット設置台数を取得できません")
+        print(
+            "P-WORLD slot inventory:",
+            "updated=", updated_date,
+            "machine_types=", len(inventory),
+            "total_slots=", sum(inventory.values()),
+            "new_badges=", len(new_badges),
+        )
+        return inventory, new_badges, updated_date
     except Exception as exc:
-        print("P-WORLD new slot machine check failed:", repr(exc))
+        print("P-WORLD slot inventory check failed:", repr(exc))
         return None
 
+
+def compare_slot_inventory(
+    inventory: dict[str, int], check_date: str
+) -> tuple[list[str], str]:
+    """Save today's P-WORLD inventory and compare it with the prior snapshot."""
+    inventory_dir = Path("island_ashikaga/inventory")
+    inventory_dir.mkdir(parents=True, exist_ok=True)
+    snapshot_path = inventory_dir / f"{check_date}.csv"
+
+    previous_files = sorted(
+        path for path in inventory_dir.glob("????-??-??.csv")
+        if path.stem < check_date
+    )
+    previous: dict[str, int] = {}
+    previous_date = ""
+    if previous_files:
+        previous_path = previous_files[-1]
+        previous_date = previous_path.stem
+        with previous_path.open(newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                name = row.get("machine", "").strip()
+                try:
+                    count = int(row.get("count", "0"))
+                except ValueError:
+                    continue
+                if name:
+                    previous[name] = count
+
+    with snapshot_path.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["machine", "count"])
+        writer.writeheader()
+        for name, count in sorted(inventory.items()):
+            writer.writerow({"machine": name, "count": count})
+
+    if not previous:
+        return ["初回記録のため、前回との台数比較はまだありません"], ""
+
+    changes: list[str] = []
+    for name, count in sorted(inventory.items()):
+        old_count = previous.get(name, 0)
+        if count > old_count:
+            if old_count == 0:
+                changes.append(f"新規導入：{name}（{count}台）")
+            else:
+                changes.append(
+                    f"増台：{name}（+{count - old_count}台／{old_count}台→{count}台）"
+                )
+    for name, old_count in sorted(previous.items()):
+        if name not in inventory and old_count > 0:
+            changes.append(f"撤去：{name}（{old_count}台→0台）")
+
+    if not changes:
+        changes.append("前回確認時から設置台数の変化はありません")
+    return changes, previous_date
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
     """Count recorded positive days in the 30 calendar days ending target_date."""
@@ -530,13 +601,25 @@ def main() -> None:
     # Event labels are entered manually in island_ashikaga/events.csv.
     event_items = read_manual_event_info(target)
     event_display = event_items or ["掲載情報なし"]
-    new_slot_machines = get_pworld_new_slot_machines()
-    if new_slot_machines is None:
+    pworld_inventory = get_pworld_slot_inventory()
+    if pworld_inventory is None:
         new_slot_display = ["未確認（P-WORLDを取得できませんでした）"]
-    elif new_slot_machines:
-        new_slot_display = [f"新台表示あり：{name}" for name in new_slot_machines]
+        inventory_check_date = datetime.now(JST).date().isoformat()
     else:
-        new_slot_display = ["新台表示なし（P-WORLD掲載情報）"]
+        slot_inventory, new_badge_machines, inventory_check_date = pworld_inventory
+        inventory_changes, previous_inventory_date = compare_slot_inventory(
+            slot_inventory, inventory_check_date
+        )
+        new_slot_display = [
+            f"確認日：{inventory_check_date}",
+            *inventory_changes,
+            *[f"P-WORLD新台表示：{name}" for name in new_badge_machines],
+        ]
+        if previous_inventory_date:
+            new_slot_display.insert(1, f"比較対象：{previous_inventory_date}の保存データ")
+        new_slot_display.append(
+            f"設置台数合計：{sum(slot_inventory.values())}台／機種数：{len(slot_inventory)}機種"
+        )
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
         "【スロット新台入替】",
