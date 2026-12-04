@@ -286,16 +286,21 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
     date_label = f"{target.month}/{target.day}"
     soup = get_soup(REPORT_LIST_URL, session)
 
+    # Archive links are commonly rendered as 【11/13(金)】, so do not
+    # require the date to be the first character of the anchor text.
+    date_pattern = re.compile(
+        rf"(?<!\\d){re.escape(date_label)}(?=$|[\\s　（(】])"
+    )
     for link in soup.find_all("a", href=True):
         label = link.get_text(" ", strip=True)
-        if re.match(rf"^{re.escape(date_label)}(?:$|[\s（(])", label):
+        if date_pattern.search(label):
             report_url = urljoin(REPORT_LIST_URL, link["href"])
             if "min-repo.com/" in report_url:
+                print(f"Matched report date {target_date}: {label} -> {report_url}")
                 return report_url
 
     raise RuntimeError(
-        f"みんレポに{target_date}のレポートがまだ掲載されていません。"
-        "公開後の再実行が必要です。"
+        f"みんレポ一覧で{target_date}のリンクを検出できませんでした。"
     )
 
 
