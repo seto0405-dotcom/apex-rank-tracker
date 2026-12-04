@@ -335,68 +335,106 @@ def read_manual_event_info(target_date: str) -> list[str]:
 
 
 def get_pworld_slot_inventory() -> tuple[dict[str, int], list[str], str] | None:
-    """Read slot machine counts and new-machine badges from P-WORLD.
+    """Read the latest slot inventory, preferring PekaSen and falling back to P-WORLD.
 
-    Counts from repeated rows are added together (for example, separate
-    lending-rate sections). None means the page could not be checked.
+    PekaSen publishes a dated machine/count table for this store. P-WORLD is
+    retained as a fallback, with its separate lending-rate sections aggregated.
     """
-    url = "https://www.p-world.co.jp/tochigi/island-ashikaga.htm"
-    try:
-        response = requests.get(url, headers=HEADERS, timeout=30)
-        response.raise_for_status()
-        soup = BeautifulSoup(response.content, "html.parser")
+    sources = [
+        ("PekaSen", "https://pekasen.com/store/island-ashikaga"),
+        ("P-WORLD", "https://www.p-world.co.jp/tochigi/island-ashikaga.htm"),
+    ]
+    for source_name, url in sources:
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=30)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.content, "html.parser")
+            page_text = soup.get_text(" ", strip=True)
 
-        updated_date = datetime.now(JST).date().isoformat()
-        page_text = soup.get_text(" ", strip=True)
-        updated_match = re.search(
-            r"最終更新日\\s*[＜<]?\\s*(20\\d{2})/(\\d{1,2})/(\\d{1,2})",
-            page_text,
-        )
-        if updated_match:
-            year, month, day = map(int, updated_match.groups())
-            updated_date = datetime(year, month, day).date().isoformat()
+            updated_date = datetime.now(JST).date().isoformat()
+            date_match = re.search(
+                r"(20\\d{2})年(\\d{1,2})月(\\d{1,2})日", page_text
+            )
+            if date_match:
+                year, month, day = map(int, date_match.groups())
+                updated_date = datetime(year, month, day).date().isoformat()
 
-        slot_heading = None
-        for image in soup.find_all("img"):
-            alt = (image.get("alt") or "").strip()
-            if "スロット機種" in alt:
-                slot_heading = image
-                break
-        if slot_heading is None:
-            raise RuntimeError("P-WORLDのスロット機種欄を検出できません")
+            inventory: dict[str, int] = {}
+            new_badges: list[str] = []
 
-        inventory: dict[str, int] = {}
-        new_badges: list[str] = []
-        for item in slot_heading.find_all_next("li"):
-            anchors = item.find_all("a", href=True)
-            if not anchors:
-                continue
-            text = re.sub(r"\\s+", " ", item.get_text(" ", strip=True))
-            count_match = re.search(r"(\\d+)\\s*台", text)
-            if not count_match:
-                continue
-            name = re.sub(r"\\s+", " ", anchors[0].get_text(" ", strip=True)).strip()
-            if not name or name in {"機種情報", "スロット機種"}:
-                continue
-            count = int(count_match.group(1))
-            inventory[name] = inventory.get(name, 0) + count
-            if any((img.get("alt") or "").strip() == "新台" for img in item.find_all("img")):
-                if name not in new_badges:
-                    new_badges.append(name)
+            if source_name == "PekaSen":
+                # The first inventory table has the headers 機種 / 台数.
+                for table in soup.find_all("table"):
+                    rows = table.find_all("tr")
+                    if not rows:
+                        continue
+                    header = " ".join(
+                        cell.get_text(" ", strip=True)
+                        for cell in rows[0].find_all(["th", "td"])
+                    )
+                    if "機種" not in header or "台数" not in header:
+                        continue
+                    for row in rows[1:]:
+                        cells = row.find_all(["th", "td"])
+                        if len(cells) < 2:
+                            continue
+                        name_anchor = cells[0].find("a")
+                        name = (name_anchor or cells[0]).get_text(" ", strip=True)
+                        count_match = re.search(
+                            r"(\\d+)\\s*台", cells[1].get_text(" ", strip=True)
+                        )
+                        if name and count_match:
+                            inventory[name] = inventory.get(name, 0) + int(count_match.group(1))
+                    if inventory:
+                        break
+            else:
+                slot_heading = next(
+                    (
+                        image for image in soup.find_all("img")
+                        if "スロット機種" in (image.get("alt") or "").strip()
+                    ),
+                    None,
+                )
+                if slot_heading is None:
+                    raise RuntimeError("P-WORLDのスロット機種欄を検出できません")
+                for item in slot_heading.find_all_next("li"):
+                    anchors = item.find_all("a", href=True)
+                    if not anchors:
+                        continue
+                    text = re.sub(r"\\s+", " ", item.get_text(" ", strip=True))
+                    count_match = re.search(r"(\\d+)\\s*台", text)
+                    if not count_match:
+                        continue
+                    name = re.sub(
+                        r"\\s+", " ", anchors[0].get_text(" ", strip=True)
+                    ).strip()
+                    if not name or name in {"機種情報", "スロット機種"}:
+                        continue
+                    inventory[name] = inventory.get(name, 0) + int(count_match.group(1))
+                    if any(
+                        (img.get("alt") or "").strip() == "新台"
+                        for img in item.find_all("img")
+                    ) and name not in new_badges:
+                        new_badges.append(name)
 
-        if not inventory:
-            raise RuntimeError("P-WORLDのスロット設置台数を取得できません")
-        print(
-            "P-WORLD slot inventory:",
-            "updated=", updated_date,
-            "machine_types=", len(inventory),
-            "total_slots=", sum(inventory.values()),
-            "new_badges=", len(new_badges),
-        )
-        return inventory, new_badges, updated_date
-    except Exception as exc:
-        print("P-WORLD slot inventory check failed:", repr(exc))
-        return None
+            total_slots = sum(inventory.values())
+            if not (300 <= total_slots <= 600 and 30 <= len(inventory) <= 120):
+                raise RuntimeError(
+                    f"設置台数データが不自然です（{total_slots}台／{len(inventory)}機種）"
+                )
+            print(
+                f"{source_name} slot inventory:",
+                "updated=", updated_date,
+                "machine_types=", len(inventory),
+                "total_slots=", total_slots,
+                "new_badges=", len(new_badges),
+            )
+            return inventory, new_badges, updated_date
+        except Exception as exc:
+            print(f"{source_name} slot inventory check failed:", repr(exc))
+
+    print("All slot inventory sources failed.")
+    return None
 
 
 def compare_slot_inventory(
