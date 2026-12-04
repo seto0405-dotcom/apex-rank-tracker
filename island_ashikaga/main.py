@@ -67,26 +67,31 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
                 },
             )
             page = context.new_page()
-            response = page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
-
-            # The short response is MinRepo's JavaScript access-check page. It
-            # POSTs to admin-ajax.php and reloads itself after a successful check.
-            # Wait for that POST and the resulting reload before looking for links.
+            # Register the response waiter BEFORE navigation: MinRepo runs its
+            # access-check POST immediately when the short JavaScript page loads.
+            ajax_response = None
             try:
-                ajax_response = page.wait_for_response(
+                with page.expect_response(
                     lambda item: "admin-ajax.php" in item.url and item.request.method == "POST",
                     timeout=20000,
-                )
+                ) as ajax_info:
+                    response = page.goto(
+                        report_url, wait_until="domcontentloaded", timeout=60000
+                    )
+                ajax_response = ajax_info.value
                 print(
                     "MinRepo access-check diagnostic:",
                     "ajax_status=", ajax_response.status,
                     "ajax_url=", ajax_response.url,
                 )
                 if ajax_response.ok:
+                    # The page reloads itself after the access-check POST succeeds.
                     page.wait_for_load_state("domcontentloaded", timeout=30000)
-                    page.wait_for_timeout(1500)
+                    page.wait_for_timeout(2000)
             except Exception as access_error:
                 print("MinRepo access-check wait:", repr(access_error))
+                if "response" not in locals():
+                    response = None
 
             html_before_click = page.content()
             print(
