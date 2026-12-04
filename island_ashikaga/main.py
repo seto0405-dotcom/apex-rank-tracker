@@ -296,6 +296,9 @@ def main() -> None:
     now = datetime.now(JST)
     target = (now.date() - timedelta(days=1)).isoformat()
     rows, source_url = collect_rows(target)
+    report_url = source_url.split("（", 1)[0]
+    for row in rows:
+        row["graph_url"] = f"{report_url}?num={row['number']}"
 
     # Save positive, non-excluded rows so future runs can calculate the rolling count.
     save_history(rows, target)
@@ -303,10 +306,11 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     csv_path = OUT_DIR / f"{target}.csv"
     txt_path = OUT_DIR / f"{target}.txt"
+    md_path = OUT_DIR / f"{target}.md"
 
     with csv_path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["machine", "number", "diff", "positive_days_30d"]
+            f, fieldnames=["machine", "number", "diff", "positive_days_30d", "graph_url"]
         )
         writer.writeheader()
         for row in rows:
@@ -315,6 +319,7 @@ def main() -> None:
                 "positive_days_30d": read_history_count(
                     row["machine"], row["number"], target
                 ),
+                "graph_url": row["graph_url"],
             })
 
     lines = [
@@ -339,10 +344,31 @@ def main() -> None:
             count = read_history_count(row["machine"], row["number"], target)
             lines.append(
                 f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
+                f'　グラフ：{row["graph_url"]}'
             )
 
     lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Markdown report makes the 「グラフ」 label itself clickable.
+    md_lines = [
+        f"# アイランド足利店｜{target} 前日プラス台",
+        "",
+        "- 差枚プラスのみ／ジャグラー・沖ドキ除外",
+        "- 過去30日回数は保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
+        "",
+    ]
+    for group_index, (machine, machine_rows) in enumerate(ordered_groups):
+        if group_index:
+            md_lines.append("")
+        md_lines.append(f"## {machine}")
+        for row in machine_rows:
+            count = read_history_count(row["machine"], row["number"], target)
+            md_lines.append(
+                f'- {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚「[グラフ]({row["graph_url"]})」）'
+            )
+    md_lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     print(f"Collected {len(rows)} positive machines for {target}")
     print(txt_path.read_text(encoding="utf-8"))
