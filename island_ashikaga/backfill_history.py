@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+import time
 
 import requests
 
@@ -34,18 +35,28 @@ def main() -> None:
             skipped += 1
             continue
 
-        try:
-            report_url = find_report_url(day, session)
-            rows, parsed_count = get_browser_category_rows(report_url)
-            save_history(rows, day)
-            completed += 1
-            print(
-                f"Backfilled {day}: positive_rows={len(rows)}, "
-                f"parsed_rows={parsed_count}"
-            )
-        except Exception as exc:
-            failed.append(f"{day}: {exc}")
-            print(f"Backfill failed for {day}: {exc}")
+        last_error: Exception | None = None
+        for attempt in range(1, 4):
+            try:
+                report_url = find_report_url(day, session)
+                rows, parsed_count = get_browser_category_rows(report_url)
+                save_history(rows, day)
+                completed += 1
+                print(
+                    f"Backfilled {day}: positive_rows={len(rows)}, "
+                    f"parsed_rows={parsed_count}, attempt={attempt}"
+                )
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                print(f"Backfill attempt {attempt}/3 failed for {day}: {exc}")
+                if attempt < 3:
+                    time.sleep(5 * attempt)
+
+        if last_error is not None:
+            failed.append(f"{day}: {last_error}")
+            print(f"Backfill failed for {day}: {last_error}")
 
     print(
         "Historical backfill summary:",
