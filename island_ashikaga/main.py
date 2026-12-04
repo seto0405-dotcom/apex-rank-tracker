@@ -5,7 +5,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -241,7 +241,7 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
 
                 number = parse_int(cells[0].get_text(" ", strip=True))
                 diff = parse_int(cells[1].get_text(" ", strip=True))
-                if number is None or diff is None:
+                if number is None or diff is None or not (100 <= number <= 999):
                     continue
 
                 # The category page's first data table is per-machine data.
