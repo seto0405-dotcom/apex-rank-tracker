@@ -162,7 +162,7 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                 "url=", page.url,
                 "html_bytes=", len(detail_html.encode("utf-8")),
                 "category_links=", len(links),
-                "preview=", re.sub(r"\\s+", " ", page.locator("body").inner_text()[:500]),
+                "preview=", re.sub(r"\s+", " ", page.locator("body").inner_text()[:500]),
             )
             if len(links) < 20:
                 raise RuntimeError(
@@ -326,7 +326,7 @@ def read_manual_event_info(target_date: str) -> list[str]:
         for row in csv.DictReader(f):
             if row.get("date", "").strip() != target_date:
                 continue
-            label = re.sub(r"\\s+", " ", row.get("event", "")).strip()
+            label = re.sub(r"\s+", " ", row.get("event", "")).strip()
             if label and label not in events:
                 events.append(label)
     print(f"Manual event labels for {target_date}: {len(events)}")
@@ -353,7 +353,7 @@ def get_pworld_slot_inventory() -> tuple[dict[str, int], list[str], str] | None:
 
             updated_date = datetime.now(JST).date().isoformat()
             date_match = re.search(
-                r"(20\\d{2})年(\\d{1,2})月(\\d{1,2})日", page_text
+                r"(20\d{2})年(\d{1,2})月(\d{1,2})日", page_text
             )
             if date_match:
                 year, month, day = map(int, date_match.groups())
@@ -381,7 +381,7 @@ def get_pworld_slot_inventory() -> tuple[dict[str, int], list[str], str] | None:
                         name_anchor = cells[0].find("a")
                         name = (name_anchor or cells[0]).get_text(" ", strip=True)
                         count_match = re.search(
-                            r"(\\d+)\\s*台", cells[1].get_text(" ", strip=True)
+                            r"(\d+)\s*台", cells[1].get_text(" ", strip=True)
                         )
                         if name and count_match:
                             inventory[name] = inventory.get(name, 0) + int(count_match.group(1))
@@ -401,12 +401,12 @@ def get_pworld_slot_inventory() -> tuple[dict[str, int], list[str], str] | None:
                     anchors = item.find_all("a", href=True)
                     if not anchors:
                         continue
-                    text = re.sub(r"\\s+", " ", item.get_text(" ", strip=True))
-                    count_match = re.search(r"(\\d+)\\s*台", text)
+                    text = re.sub(r"\s+", " ", item.get_text(" ", strip=True))
+                    count_match = re.search(r"(\d+)\s*台", text)
                     if not count_match:
                         continue
                     name = re.sub(
-                        r"\\s+", " ", anchors[0].get_text(" ", strip=True)
+                        r"\s+", " ", anchors[0].get_text(" ", strip=True)
                     ).strip()
                     if not name or name in {"機種情報", "スロット機種"}:
                         continue
