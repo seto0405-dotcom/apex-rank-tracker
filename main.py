@@ -196,6 +196,50 @@ def make_trend_chart(history, days):
     plt.close(fig)
 
 
+
+def make_x_post(history):
+    """Create a copy-ready Japanese X post from the latest rank snapshot."""
+    dates = sorted(history)
+    if not dates:
+        print("X post skipped: no history available.")
+        return
+
+    latest_date = dates[-1]
+    latest = aggregate_tiers(history[latest_date])
+    ranked = sorted(latest.items(), key=lambda item: item[1], reverse=True)
+    highest_tier, highest_value = ranked[0]
+
+    lines = [
+        f"【Apexランク分布】{latest_date}",
+        "ランク帯別の割合：",
+        " / ".join(f"{tier} {value:.2f}%" for tier, value in ranked),
+        f"最多ランク帯：{highest_tier}（{highest_value:.2f}%）",
+    ]
+
+    if len(dates) >= 2:
+        previous_date = dates[-2]
+        previous = aggregate_tiers(history[previous_date])
+        changes = {tier: latest[tier] - previous[tier] for tier in TIERS}
+        increased = max(changes.items(), key=lambda item: item[1])
+        decreased = min(changes.items(), key=lambda item: item[1])
+        lines.append(
+            f"前日比（{previous_date}→{latest_date}）："
+            f"最大増加 {increased[0]} {increased[1]:+.2f}pt / "
+            f"最大減少 {decreased[0]} {decreased[1]:+.2f}pt"
+        )
+    else:
+        lines.append("前日比：比較用データは明日以降に表示されます。")
+
+    lines.extend([
+        "出典：Apex Legends Status",
+        "#ApexLegends #Apexランク",
+    ])
+
+    CHART_DIR.mkdir(parents=True, exist_ok=True)
+    output = CHART_DIR / "x_post.txt"
+    output.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    print(f"Created X post text: {output}")
+
 def main():
     now = datetime.now(JST)
     date_str = now.strftime("%Y-%m-%d")
