@@ -38,17 +38,19 @@ jobs:
       - name: Install Chromium for browser fallback
         run: python -m playwright install chromium
 
-      - name: Collect yesterday's positive machines
-        continue-on-error: true
+      # Build the previous 29 days of history BEFORE today's report so that
+      # positive_days_30d is calculated from the complete available history.
+      - name: Backfill missing history for the previous 29 days
         run: |
           mkdir -p island_ashikaga/output island_ashikaga/history
           set -o pipefail
-          python island_ashikaga/main.py 2>&1 | tee island_ashikaga/output/latest-run.log
+          python island_ashikaga/backfill_history.py 2>&1 | tee island_ashikaga/output/latest-run.log
 
-      - name: Backfill missing history for the previous 29 days
+      - name: Collect yesterday's positive machines
+        continue-on-error: true
         run: |
           set -o pipefail
-          python island_ashikaga/backfill_history.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
+          python island_ashikaga/main.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
 
       - name: Commit report, history, and diagnostic log
         if: always()
