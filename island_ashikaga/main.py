@@ -82,20 +82,35 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
             except Exception as exc:
                 print("MinRepo access-check wait:", repr(exc))
 
-            detail_html = page.content()
-            detail_soup = BeautifulSoup(detail_html, "html.parser")
             links: dict[str, str] = {}
-            for anchor in detail_soup.select('a[href*="kishu="]'):
-                href = anchor.get("href", "")
-                full_url = urljoin(page.url, href)
-                query = parse_qs(urlsplit(full_url).query)
-                names = query.get("kishu", [])
-                if names and names[0].strip().lower() != "all":
-                    machine = names[0].strip()
-                    # The report footer also links to suffix summaries (0-9, z).
-                    # They are not machine categories and must not enter the report.
-                    if machine and not re.fullmatch(r"(?:\d+|z)", machine, re.IGNORECASE):
-                        links[machine] = full_url
+            detail_html = ""
+            # MinRepo may keep serving the short access-check document after its
+            # AJAX response succeeds. Wait for the actual report links and retry.
+            for page_attempt in range(1, 4):
+                try:
+                    page.wait_for_function(
+                        "document.querySelectorAll('a[href*=\\\"kishu=\\\"]').length > 20",
+                        timeout=12000,
+                    )
+                except Exception:
+                    print(f"Report links not ready; reload attempt {page_attempt}/3")
+                    page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(2500 * page_attempt)
+                detail_html = page.content()
+                detail_soup = BeautifulSoup(detail_html, "html.parser")
+                links.clear()
+                for anchor in detail_soup.select('a[href*="kishu="]'):
+                    href = anchor.get("href", "")
+                    full_url = urljoin(page.url, href)
+                    query = parse_qs(urlsplit(full_url).query)
+                    names = query.get("kishu", [])
+                    if names and names[0].strip().lower() != "all":
+                        machine = names[0].strip()
+                        # Exclude numeric suffix pages (0-9) and the z suffix.
+                        if machine and not re.fullmatch(r"(?:\\d+|z)", machine, re.IGNORECASE):
+                            links[machine] = full_url
+                if len(links) >= 20:
+                    break
 
             print(
                 "MinRepo browser detail:",
