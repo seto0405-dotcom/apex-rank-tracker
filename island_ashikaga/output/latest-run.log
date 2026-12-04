@@ -1,6 +1,6 @@
 MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
 MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
-MinRepo browser detail: url= https://min-repo.com/3508390/ html_bytes= 81453 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+MinRepo browser detail: url= https://min-repo.com/3508390/ html_bytes= 70401 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
  
  
  
@@ -81,13 +81,11 @@ Machine page 45/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 
 Machine page 46/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
 MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 110 failed= 0 failed_sample= 
 Verified individual machines: 290
-Hall-Navi requests unavailable: HTTPError('403 Client Error: Forbidden for url: https://hall-navi.com/hole_view?ec=event&hid=326082200000005010')
-Hall-Navi Chromium did not expose the target date.
-Slo-Map did not contain an exact target-date event block.
+Manual event labels for 2026-12-03: 1
 Collected 110 positive machines for 2026-12-03
 【アイランド足利店｜2026-12-03 前日プラス台】
 【取材名・イベント（特定日）】
-・掲載情報なし
+・Half strong取材
 ※差枚プラスのみ／ジャグラー・沖ドキ除外
 ※過去30日回数は、保存済み履歴内で同じ機種・同じ台番号がプラスだった日数
 
@@ -278,3 +276,1559 @@ Lスマスロ北斗の拳
 合計：110台
 データ元：https://min-repo.com/3508390/（ブラウザで機種別ページを個別取得）
 
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3505911/ html_bytes= 70543 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »12/2(水) アイランド足利店
+12/2(水) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年12月3日
+ 翌日
+前日 
+総差枚	+89,914
+平均差枚	+207
+平均G数	3,093
+勝率	173/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+L聖闘士星矢 黄金十二宮	3,962	8,085	5/8	116.3%
+スロット ソードアート・オンラインⅡ	3,140	5,079	5/8	120.6%
+L魔法少女にあこがれて	1,709	3,234	4/4	117.6%
+Lパチス
+MinRepo variety rows: 17
+Machine page 1/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 2/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 3/46: L魔法少女にあこがれて rows=4
+Machine page 4/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 5/46: L東京喰種 rows=31
+Machine page 7/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 8/46: スマスロ サンダーV rows=2
+Machine page 9/46: 戦国コレクション6 rows=4
+Machine page 10/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 13/46: スロット ワールドダイスター rows=4
+Machine page 14/46: いざ！番長 rows=3
+Machine page 15/46: スマスロ 攻殻機動隊 rows=4
+Machine page 16/46: 真打 吉宗 rows=8
+Machine page 17/46: スマスロ モンスターハンターライズ rows=8
+Machine page 18/46: スマスロ リコリス・リコイル rows=16
+Machine page 19/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 20/46: スマスロモンキーターンV rows=9
+Machine page 22/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 24/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 25/46: Lスマスロ北斗の拳 rows=3
+Machine page 27/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 28/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 29/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 30/46: スマスロ タコスロ rows=2
+Machine page 32/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 33/46: スマスロ ラグナドール rows=4
+Machine page 35/46: スマスロ ハナビ rows=3
+Machine page 36/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 37/46: スマスロ獣王 rows=13
+Machine page 38/46: Lパチスロ彼女、お借りします rows=4
+Machine page 39/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 40/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 41/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 42/46: スマスロ化物語 rows=3
+Machine page 43/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 44/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 45/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 46/46: スマスロ スーパーリオエース2 rows=3
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 114 failed= 0 failed_sample= 
+Backfilled 2026-12-02: positive_rows=114, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3504026/ html_bytes= 70556 category_links= 48 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »12/1(火) アイランド足利店
+12/1(火) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年12月2日
+ 翌日
+前日 
+総差枚	+84,699
+平均差枚	+195
+平均G数	3,208
+勝率	171/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ モンスターハンターライズ:サンブレイク	1,524	2,653	6/8	119.1%
+Lパチスロ革命機ヴァルヴレイヴ	1,349	4,196	4/8	110.7%
+スマスロ獣王	1,291	4,515	5/13	109.5%
+MinRepo variety rows: 17
+Machine page 1/48: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 2/48: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 3/48: スマスロ獣王 rows=13
+Machine page 4/48: 真打 吉宗 rows=8
+Machine page 5/48: スマスロ 攻殻機動隊 rows=4
+Machine page 6/48: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 7/48: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 8/48: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 9/48: Lアズールレーン THE ANIMATION rows=3
+Machine page 10/48: スマスロ サンダーV rows=2
+Machine page 11/48: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 12/48: 戦国コレクション6 rows=4
+Machine page 13/48: スマスロ ハナビ rows=3
+Machine page 14/48: Lパチスロ彼女、お借りします rows=4
+Machine page 16/48: L東京喰種 rows=31
+Machine page 17/48: スマスロモンキーターンV rows=9
+Machine page 18/48: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 20/48: スマスロ モンスターハンターライズ rows=8
+Machine page 21/48: L魔法少女にあこがれて rows=4
+Machine page 23/48: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 24/48: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 25/48: スマスロ やじきた道中記参る！ rows=3
+Machine page 26/48: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 27/48: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 28/48: スマスロ リコリス・リコイル rows=16
+Machine page 29/48: スロット ワールドダイスター rows=4
+Machine page 35/48: スマスロ スーパーリオエース2 rows=3
+Machine page 36/48: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 37/48: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 38/48: Lスマスロ北斗の拳 rows=3
+Machine page 39/48: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 40/48: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 41/48: スマスロ タコスロ rows=2
+Machine page 42/48: スマスロ ラグナドール rows=4
+Machine page 43/48: スロット ソードアート・オンラインⅡ rows=8
+Machine page 44/48: スマスロ化物語 rows=3
+Machine page 45/48: いざ！番長 rows=3
+Machine page 46/48: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 47/48: Lソードアート・オンライン rows=1
+Machine page 48/48: スマスロ 東京リベンジャーズ rows=1
+MinRepo category summary: categories= 48 parsed_rows= 292 positive_rows= 115 failed= 0 failed_sample= 
+Backfilled 2026-12-01: positive_rows=115, parsed_rows=292
+Backfill failed for 2026-11-30: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3500602/ html_bytes= 70258 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/29(日) アイランド足利店
+11/29(日) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月30日
+ 翌日
+前日 
+平均G数	5,216
+勝率	168/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ 攻殻機動隊	7,470	6,483	3/4	138.4%
+スマスロ やじきた道中記参る！	2,054	4,083	1/3	116.8%
+スロット ソードアート・オンラインⅡ	1,790	8,014	4/8	107.4%
+スマスロ タコスロ	1,535	6,952
+MinRepo variety rows: 17
+Machine page 1/46: スマスロ 攻殻機動隊 rows=4
+Machine page 2/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 3/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 4/46: スマスロ タコスロ rows=2
+Machine page 5/46: スマスロ ハナビ rows=3
+Machine page 6/46: Lパチスロ彼女、お借りします rows=4
+Machine page 8/46: 戦国コレクション6 rows=4
+Machine page 9/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 11/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 12/46: いざ！番長 rows=3
+Machine page 13/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 16/46: Lスマスロ北斗の拳 rows=3
+Machine page 17/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 21/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 22/46: スマスロ リコリス・リコイル rows=16
+Machine page 23/46: スマスロ スーパーリオエース2 rows=3
+Machine page 25/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 26/46: L東京喰種 rows=31
+Machine page 27/46: スマスロ獣王 rows=13
+Machine page 28/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 29/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 30/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 31/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 32/46: スマスロモンキーターンV rows=9
+Machine page 33/46: スマスロ化物語 rows=3
+Machine page 34/46: L魔法少女にあこがれて rows=4
+Machine page 35/46: スマスロ モンスターハンターライズ rows=8
+Machine page 36/46: スマスロ ラグナドール rows=4
+Machine page 37/46: スマスロ サンダーV rows=2
+Machine page 38/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 39/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 40/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 41/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 42/46: 真打 吉宗 rows=8
+Machine page 43/46: スロット ワールドダイスター rows=4
+Machine page 44/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 45/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 46/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 98 failed= 0 failed_sample= 
+Backfilled 2026-11-29: positive_rows=98, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3498086/ html_bytes= 79053 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/28(土) アイランド足利店
+11/28(土) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月29日
+ 翌日
+前日 
+総差枚	+94,857
+平均差枚	+219
+平均G数	6,078
+勝率	182/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ スーパーリオエース2	7,658	4,071	2/3	162.7%
+スロット ワールドダイスター	4,128	8,609	3/4	116%
+スマスロ マギアレコード 魔法少女まどか☆マギカ外伝	3,361	8,344	
+MinRepo variety rows: 17
+Machine page 1/46: スマスロ スーパーリオエース2 rows=3
+Machine page 2/46: スロット ワールドダイスター rows=4
+Machine page 3/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 4/46: スマスロ サンダーV rows=2
+Machine page 5/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 6/46: L東京喰種 rows=31
+Machine page 7/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 9/46: 真打 吉宗 rows=8
+Machine page 10/46: スマスロ リコリス・リコイル rows=16
+Machine page 11/46: スマスロ タコスロ rows=2
+Machine page 12/46: スマスロ ラグナドール rows=4
+Machine page 13/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 15/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 16/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 17/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 21/46: L魔法少女にあこがれて rows=4
+Machine page 22/46: スマスロモンキーターンV rows=9
+Machine page 24/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 25/46: スマスロ モンスターハンターライズ rows=8
+Machine page 26/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 27/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 28/46: スマスロ化物語 rows=3
+Machine page 29/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 30/46: スマスロ ハナビ rows=3
+Machine page 31/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 33/46: Lスマスロ北斗の拳 rows=3
+Machine page 35/46: スマスロ獣王 rows=13
+Machine page 36/46: 戦国コレクション6 rows=4
+Machine page 37/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 38/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 39/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 40/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 41/46: いざ！番長 rows=3
+Machine page 42/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 43/46: Lパチスロ彼女、お借りします rows=4
+Machine page 44/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 45/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 46/46: スマスロ 攻殻機動隊 rows=4
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 122 failed= 0 failed_sample= 
+Backfilled 2026-11-28: positive_rows=122, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3496380/ html_bytes= 70569 category_links= 47 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/27(金) アイランド足利店
+11/27(金) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月28日
+ 翌日
+前日 
+総差枚	+5,219
+平均差枚	+12
+平均G数	3,134
+勝率	158/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ化物語	2,806	1,774	2/3	152.7%
+スマスロ マギアレコード 魔法少女まどか☆マギカ外伝	1,220	3,988	12/18	110.2%
+沖ドキ!ゴージャス 25Φ	1,097	3,306	6/10	11
+MinRepo variety rows: 17
+Machine page 1/47: スマスロ化物語 rows=3
+Machine page 2/47: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 5/47: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 7/47: Lパチスロ彼女、お借りします rows=4
+Machine page 9/47: スマスロ ハナビ rows=3
+Machine page 10/47: L魔法少女にあこがれて rows=4
+Machine page 12/47: L東京喰種 rows=31
+Machine page 13/47: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 14/47: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 15/47: スマスロ やじきた道中記参る！ rows=3
+Machine page 16/47: スマスロモンキーターンV rows=9
+Machine page 17/47: スマスロ獣王 rows=13
+Machine page 18/47: スマスロ スーパーリオエース2 rows=3
+Machine page 19/47: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 20/47: スマスロ モンスターハンターライズ rows=8
+Machine page 21/47: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 22/47: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 23/47: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 24/47: Lアズールレーン THE ANIMATION rows=3
+Machine page 25/47: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 27/47: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 28/47: 戦国コレクション6 rows=4
+Machine page 29/47: 真打 吉宗 rows=8
+Machine page 30/47: スマスロ リコリス・リコイル rows=16
+Machine page 31/47: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 32/47: スマスロ タコスロ rows=2
+Machine page 33/47: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 35/47: スマスロ 攻殻機動隊 rows=4
+Machine page 36/47: スマスロ ラグナドール rows=4
+Machine page 37/47: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 38/47: スマスロ サンダーV rows=2
+Machine page 39/47: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 41/47: スロット ワールドダイスター rows=4
+Machine page 42/47: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 43/47: いざ！番長 rows=3
+Machine page 44/47: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 45/47: Lスマスロ北斗の拳 rows=3
+Machine page 46/47: スロット ソードアート・オンラインⅡ rows=8
+Machine page 47/47: スマスロパリピ孔明 rows=1
+MinRepo category summary: categories= 47 parsed_rows= 291 positive_rows= 93 failed= 0 failed_sample= 
+Backfilled 2026-11-27: positive_rows=93, parsed_rows=291
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3494534/ html_bytes= 70522 category_links= 47 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/26(木) アイランド足利店
+11/26(木) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月27日
+ 翌日
+前日 
+総差枚	+137,554
+平均差枚	+317
+平均G数	4,005
+勝率	152/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ やじきた道中記参る！	4,837	1,641	1/3	198.3%
+L東京喰種	2,753	7,591	20/31	112.1%
+スマスロ化物語	2,151	624	1/3	214.8%
+スマスロ 攻殻機動隊	1,8
+MinRepo variety rows: 17
+Machine page 1/47: スマスロ やじきた道中記参る！ rows=3
+Machine page 2/47: L東京喰種 rows=31
+Machine page 3/47: スマスロ化物語 rows=3
+Machine page 4/47: スマスロ 攻殻機動隊 rows=4
+Machine page 5/47: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 6/47: スロット ソードアート・オンラインⅡ rows=8
+Machine page 7/47: スマスロ モンスターハンターライズ rows=8
+Machine page 8/47: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 9/47: Lスマスロ北斗の拳 rows=3
+Machine page 10/47: Lアズールレーン THE ANIMATION rows=3
+Machine page 11/47: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 12/47: スロット ワールドダイスター rows=4
+Machine page 13/47: スマスロ獣王 rows=13
+Machine page 15/47: スマスロ リコリス・リコイル rows=16
+Machine page 16/47: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 17/47: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 18/47: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 19/47: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 20/47: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 21/47: L魔法少女にあこがれて rows=4
+Machine page 22/47: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 23/47: 真打 吉宗 rows=8
+Machine page 24/47: スマスロモンキーターンV rows=9
+Machine page 27/47: スマスロ ハナビ rows=3
+Machine page 28/47: スマスロ サンダーV rows=2
+Machine page 30/47: いざ！番長 rows=3
+Machine page 31/47: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 33/47: スマスロ ラグナドール rows=4
+Machine page 34/47: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 35/47: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 36/47: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 40/47: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 41/47: 戦国コレクション6 rows=4
+Machine page 42/47: スマスロ タコスロ rows=2
+Machine page 43/47: Lパチスロ彼女、お借りします rows=4
+Machine page 44/47: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 45/47: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 46/47: スマスロ スーパーリオエース2 rows=3
+Machine page 47/47: Lスマスロとある魔術の禁書目録 rows=1
+MinRepo category summary: categories= 47 parsed_rows= 291 positive_rows= 107 failed= 0 failed_sample= 
+Backfilled 2026-11-26: positive_rows=107, parsed_rows=291
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3492360/ html_bytes= 70495 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/25(水) アイランド足利店
+11/25(水) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月26日
+ 翌日
+前日 
+総差枚	+12,152
+平均差枚	+28
+平均G数	2,859
+勝率	152/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロット ソードアート・オンラインⅡ	2,784	4,830	7/8	119.2%
+真打 吉宗	1,607	5,795	5/8	109.2%
+スマスロ 攻殻機動隊	1,406	1,183	2/4	139.6%
+スマスロ ミリオンゴ
+MinRepo variety rows: 17
+Machine page 1/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 2/46: 真打 吉宗 rows=8
+Machine page 3/46: スマスロ 攻殻機動隊 rows=4
+Machine page 4/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 5/46: スロット ワールドダイスター rows=4
+Machine page 6/46: スマスロ タコスロ rows=2
+Machine page 7/46: スマスロ サンダーV rows=2
+Machine page 9/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 10/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 12/46: スマスロ リコリス・リコイル rows=16
+Machine page 13/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 14/46: スマスロモンキーターンV rows=9
+Machine page 15/46: スマスロ獣王 rows=13
+Machine page 16/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 17/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 18/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 19/46: スマスロ モンスターハンターライズ rows=8
+Machine page 20/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 21/46: L東京喰種 rows=31
+Machine page 25/46: 戦国コレクション6 rows=4
+Machine page 28/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 29/46: スマスロ ラグナドール rows=4
+Machine page 30/46: スマスロ スーパーリオエース2 rows=3
+Machine page 31/46: L魔法少女にあこがれて rows=4
+Machine page 32/46: スマスロ化物語 rows=3
+Machine page 33/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 34/46: スマスロ ハナビ rows=3
+Machine page 35/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 37/46: Lパチスロ彼女、お借りします rows=4
+Machine page 38/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 39/46: いざ！番長 rows=3
+Machine page 40/46: Lスマスロ北斗の拳 rows=3
+Machine page 41/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 42/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 43/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 44/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 45/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 46/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 103 failed= 0 failed_sample= 
+Backfilled 2026-11-25: positive_rows=103, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3489844/ html_bytes= 70772 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/24(火) アイランド足利店
+11/24(火) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月25日
+ 翌日
+前日 
+状況	旧イベント日
+（4のつく日）
+総差枚	+178,527
+平均差枚	+411
+平均G数	5,584
+勝率	190/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+
+パチンコ版	11月24日のパチンコレポート
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロットVivy‐Fluorite Eye’s Song‐	5,593	5,422	3/4	134.4%
+スロット ソードアート・オンラインⅡ	
+MinRepo variety rows: 17
+Machine page 1/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 2/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 3/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 4/46: 真打 吉宗 rows=8
+Machine page 7/46: スマスロ ハナビ rows=3
+Machine page 8/46: スマスロ タコスロ rows=2
+Machine page 10/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 11/46: L東京喰種 rows=31
+Machine page 13/46: スマスロモンキーターンV rows=9
+Machine page 14/46: スマスロ サンダーV rows=2
+Machine page 16/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 17/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 18/46: スマスロ獣王 rows=13
+Machine page 20/46: スマスロ モンスターハンターライズ rows=8
+Machine page 21/46: Lパチスロ彼女、お借りします rows=4
+Machine page 22/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 23/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 24/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 25/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 26/46: スマスロ リコリス・リコイル rows=16
+Machine page 27/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 28/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 30/46: いざ！番長 rows=3
+Machine page 32/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 33/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 34/46: スマスロ スーパーリオエース2 rows=3
+Machine page 35/46: スロット ワールドダイスター rows=4
+Machine page 36/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 37/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 38/46: スマスロ化物語 rows=3
+Machine page 39/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 40/46: スマスロ 攻殻機動隊 rows=4
+Machine page 41/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 42/46: スマスロ ラグナドール rows=4
+Machine page 43/46: Lスマスロ北斗の拳 rows=3
+Machine page 44/46: 戦国コレクション6 rows=4
+Machine page 45/46: L魔法少女にあこがれて rows=4
+Machine page 46/46: スマスロ やじきた道中記参る！ rows=3
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 111 failed= 0 failed_sample= 
+Backfilled 2026-11-24: positive_rows=111, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182384 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3488761/ html_bytes= 70537 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/23(月) アイランド足利店
+11/23(月) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月24日
+ 翌日
+前日 
+総差枚	+13,318
+平均差枚	+31
+平均G数	4,183
+勝率	164/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ ミリオンゴッド-神々の軌跡-	3,203	8,977	6/8	111.9%
+スマスロ ゴッドイーター リザレクション	3,040	5,497	6/8	118.4%
+L魔法少女にあこがれて	1,732	4,774	2/4	
+MinRepo variety rows: 17
+Machine page 1/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 2/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 3/46: L魔法少女にあこがれて rows=4
+Machine page 4/46: スマスロ サンダーV rows=2
+Machine page 5/46: スマスロ タコスロ rows=2
+Machine page 6/46: スマスロ ラグナドール rows=4
+Machine page 7/46: Lスマスロ北斗の拳 rows=3
+Machine page 8/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 9/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 10/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 11/46: スマスロ化物語 rows=3
+Machine page 12/46: 真打 吉宗 rows=8
+Machine page 13/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 14/46: スマスロモンキーターンV rows=9
+Machine page 15/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 19/46: スマスロ獣王 rows=13
+Machine page 22/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 23/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 24/46: 戦国コレクション6 rows=4
+Machine page 25/46: L東京喰種 rows=31
+Machine page 26/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 27/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 29/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 30/46: スマスロ モンスターハンターライズ rows=8
+Machine page 31/46: スマスロ 攻殻機動隊 rows=4
+Machine page 32/46: スマスロ リコリス・リコイル rows=16
+Machine page 34/46: スロット ワールドダイスター rows=4
+Machine page 36/46: スマスロ スーパーリオエース2 rows=3
+Machine page 37/46: いざ！番長 rows=3
+Machine page 38/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 39/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 40/46: スマスロ ハナビ rows=3
+Machine page 41/46: Lパチスロ彼女、お借りします rows=4
+Machine page 42/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 43/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 44/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 45/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 46/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 104 failed= 0 failed_sample= 
+Backfilled 2026-11-23: positive_rows=104, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3486098/ html_bytes= 70533 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/22(日) アイランド足利店
+11/22(日) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月23日
+ 翌日
+前日 
+総差枚	+3,832
+平均差枚	+9
+平均G数	5,521
+勝率	170/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロモンキーターンV	3,286	7,907	8/9	113.9%
+L青春ブタ野郎はバニーガール先輩の夢を見ない	2,526	7,763	6/8	110.8%
+スマスロ スーパーリオエース2	2,244	2,873	1/3	126
+MinRepo variety rows: 17
+Machine page 1/46: スマスロモンキーターンV rows=9
+Machine page 2/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 3/46: スマスロ スーパーリオエース2 rows=3
+Machine page 4/46: スマスロ サンダーV rows=2
+Machine page 5/46: スマスロ獣王 rows=13
+Machine page 6/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 7/46: いざ！番長 rows=3
+Machine page 8/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 10/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 11/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 12/46: スマスロ 攻殻機動隊 rows=4
+Machine page 13/46: L東京喰種 rows=31
+Machine page 16/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 17/46: 戦国コレクション6 rows=4
+Machine page 19/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 20/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 22/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 23/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 24/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 26/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 27/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 28/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 29/46: スマスロ リコリス・リコイル rows=16
+Machine page 30/46: スマスロ ハナビ rows=3
+Machine page 32/46: 真打 吉宗 rows=8
+Machine page 33/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 34/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 35/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 36/46: スマスロ ラグナドール rows=4
+Machine page 37/46: スマスロ タコスロ rows=2
+Machine page 38/46: スマスロ化物語 rows=3
+Machine page 39/46: Lパチスロ彼女、お借りします rows=4
+Machine page 41/46: Lスマスロ北斗の拳 rows=3
+Machine page 42/46: スマスロ モンスターハンターライズ rows=8
+Machine page 43/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 44/46: スロット ワールドダイスター rows=4
+Machine page 45/46: L魔法少女にあこがれて rows=4
+Machine page 46/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 111 failed= 0 failed_sample= 
+Backfilled 2026-11-22: positive_rows=111, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3485721/ html_bytes= 70614 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/21(土) アイランド足利店
+11/21(土) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月22日
+ 翌日
+前日 
+総差枚	+288,345
+平均差枚	+664
+平均G数	7,402
+勝率	217/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロット ソードアート・オンラインⅡ	4,851	9,138	6/8	117.7%
+スマスロモンキーターンV	3,700	8,578	7/9	114.4%
+Lスマスロ北斗の拳	3,294	7,785	3/3	114.1%
+スマ
+MinRepo variety rows: 17
+Machine page 1/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 2/46: スマスロモンキーターンV rows=9
+Machine page 3/46: Lスマスロ北斗の拳 rows=3
+Machine page 4/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 5/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 6/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 7/46: スロット ワールドダイスター rows=4
+Machine page 8/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 9/46: L魔法少女にあこがれて rows=4
+Machine page 10/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 11/46: スマスロ化物語 rows=3
+Machine page 12/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 13/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 14/46: スマスロ スーパーリオエース2 rows=3
+Machine page 15/46: L東京喰種 rows=31
+Machine page 19/46: スマスロ獣王 rows=13
+Machine page 20/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 21/46: スマスロ モンスターハンターライズ rows=8
+Machine page 22/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 24/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 25/46: スマスロ 攻殻機動隊 rows=4
+Machine page 26/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 27/46: 真打 吉宗 rows=8
+Machine page 28/46: スマスロ サンダーV rows=2
+Machine page 31/46: スマスロ リコリス・リコイル rows=16
+Machine page 32/46: スマスロ タコスロ rows=2
+Machine page 34/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 36/46: スマスロ ハナビ rows=3
+Machine page 37/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 38/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 39/46: いざ！番長 rows=3
+Machine page 40/46: スマスロ ラグナドール rows=4
+Machine page 41/46: Lパチスロ彼女、お借りします rows=4
+Machine page 42/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 43/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 44/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 45/46: 戦国コレクション6 rows=4
+Machine page 46/46: スマスロ やじきた道中記参る！ rows=3
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 144 failed= 0 failed_sample= 
+Backfilled 2026-11-21: positive_rows=144, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3481984/ html_bytes= 70780 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/20(金) アイランド足利店
+11/20(金) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月21日
+ 翌日
+前日 
+状況	旧イベント日
+（0のつく日）
+総差枚	+114,578
+平均差枚	+264
+平均G数	6,101
+勝率	190/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+
+パチンコ版	11月20日のパチンコレポート
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロット ソードアート・オンラインⅡ	4,081	8,264	7/8	116.5%
+Lパチスロ彼女、お借りします	2,197	4,605	2/4
+MinRepo variety rows: 17
+Machine page 1/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 2/46: Lパチスロ彼女、お借りします rows=4
+Machine page 3/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 4/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 5/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 6/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 7/46: スマスロ モンスターハンターライズ rows=8
+Machine page 8/46: スマスロ化物語 rows=3
+Machine page 9/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 10/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 12/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 14/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 15/46: L東京喰種 rows=31
+Machine page 16/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 17/46: スマスロ サンダーV rows=2
+Machine page 18/46: スマスロ タコスロ rows=2
+Machine page 19/46: スマスロ リコリス・リコイル rows=16
+Machine page 21/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 23/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 24/46: スマスロ獣王 rows=13
+Machine page 26/46: スマスロ ハナビ rows=3
+Machine page 27/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 28/46: スマスロモンキーターンV rows=9
+Machine page 29/46: Lスマスロ北斗の拳 rows=3
+Machine page 30/46: スマスロ 攻殻機動隊 rows=4
+Machine page 31/46: 戦国コレクション6 rows=4
+Machine page 33/46: スロット ワールドダイスター rows=4
+Machine page 34/46: スマスロ ラグナドール rows=4
+Machine page 35/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 37/46: スマスロ スーパーリオエース2 rows=3
+Machine page 38/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 39/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 40/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 42/46: L魔法少女にあこがれて rows=4
+Machine page 43/46: いざ！番長 rows=3
+Machine page 44/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 45/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 46/46: 真打 吉宗 rows=8
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 116 failed= 0 failed_sample= 
+Backfilled 2026-11-20: positive_rows=116, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3480885/ html_bytes= 70301 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/19(木) アイランド足利店
+11/19(木) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月20日
+ 翌日
+前日 
+総差枚	+25,283
+平均差枚	+58
+平均G数	2,806
+勝率	145/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+Lアズールレーン THE ANIMATION	2,255	3,431	3/3	121.9%
+スロット ワールドダイスター	1,910	2,177	2/4	129.2%
+ミスタージャグラー	1,399	3,215	1/3	114.5
+MinRepo variety rows: 17
+Machine page 1/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 2/46: スロット ワールドダイスター rows=4
+Machine page 4/46: L魔法少女にあこがれて rows=4
+Machine page 5/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 6/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 7/46: スマスロ化物語 rows=3
+Machine page 8/46: 戦国コレクション6 rows=4
+Machine page 9/46: スマスロ モンスターハンターライズ rows=8
+Machine page 10/46: L東京喰種 rows=31
+Machine page 13/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 14/46: スマスロ ラグナドール rows=4
+Machine page 15/46: スマスロ獣王 rows=13
+Machine page 16/46: スマスロ タコスロ rows=2
+Machine page 18/46: スマスロ ハナビ rows=3
+Machine page 19/46: スマスロ やじきた道中記参る！ rows=3
+Machine page 20/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 22/46: 真打 吉宗 rows=8
+Machine page 24/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 25/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 26/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 27/46: スマスロ 攻殻機動隊 rows=4
+Machine page 29/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 30/46: スマスロ リコリス・リコイル rows=16
+Machine page 31/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 32/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 33/46: Lパチスロ彼女、お借りします rows=4
+Machine page 34/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 35/46: スマスロモンキーターンV rows=9
+Machine page 36/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 37/46: Lスマスロ北斗の拳 rows=3
+Machine page 38/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 39/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 40/46: スマスロ サンダーV rows=2
+Machine page 41/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 43/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 44/46: いざ！番長 rows=3
+Machine page 45/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 46/46: スマスロ スーパーリオエース2 rows=3
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 80 failed= 0 failed_sample= 
+Backfilled 2026-11-19: positive_rows=80, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3479132/ html_bytes= 68736 category_links= 48 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/18(水) アイランド足利店
+11/18(水) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月19日
+ 翌日
+前日 
+総差枚	+59,668
+平均差枚	+137
+平均G数	2,726
+勝率	159/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スマスロ獣王	3,230	4,547	11/13	123.7%
+Lパチスロ ゴジラ対エヴァンゲリオン2	2,523	4,914	4/4	117.1%
+いざ！番長	2,473	2,519	2/3	132.7%
+スマスロ モンスター
+MinRepo variety rows: 17
+Retry 1/3 for スマスロ獣王: Error('Page.content: Unable to retrieve content because the page is navigating and changing the content.')
+Machine page 1/48: スマスロ獣王 rows=13
+Machine page 2/48: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 3/48: いざ！番長 rows=3
+Machine page 4/48: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 5/48: スマスロ ラグナドール rows=4
+Machine page 6/48: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 7/48: スマスロ ハナビ rows=3
+Machine page 8/48: 真打 吉宗 rows=8
+Machine page 9/48: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 11/48: Lパチスロ彼女、お借りします rows=4
+Machine page 13/48: 戦国コレクション6 rows=4
+Machine page 14/48: スマスロ やじきた道中記参る！ rows=3
+Machine page 16/48: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 17/48: スマスロ モンスターハンターライズ rows=8
+Machine page 18/48: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 19/48: スマスロモンキーターンV rows=9
+Machine page 20/48: スロット ソードアート・オンラインⅡ rows=8
+Machine page 22/48: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 23/48: スマスロ スーパーリオエース2 rows=3
+Machine page 24/48: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 25/48: スマスロ リコリス・リコイル rows=16
+Machine page 26/48: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 29/48: Lスマスロ北斗の拳 rows=3
+Machine page 30/48: L東京喰種 rows=31
+Machine page 31/48: スマスロ化物語 rows=3
+Machine page 32/48: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 34/48: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 35/48: スマスロ 攻殻機動隊 rows=4
+Machine page 36/48: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 38/48: L魔法少女にあこがれて rows=4
+Machine page 39/48: スマスロ サンダーV rows=2
+Machine page 40/48: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 41/48: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 42/48: スマスロ タコスロ rows=2
+Machine page 43/48: Lアズールレーン THE ANIMATION rows=3
+Machine page 44/48: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 45/48: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 46/48: スロット ワールドダイスター rows=4
+Machine page 47/48: Lパチスロからくりサーカス2 rows=1
+Machine page 48/48: スマスロ スーパーブラックジャック rows=1
+MinRepo category summary: categories= 48 parsed_rows= 292 positive_rows= 102 failed= 0 failed_sample= 
+Backfilled 2026-11-18: positive_rows=102, parsed_rows=292
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3477440/ html_bytes= 70226 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/17(火) アイランド足利店
+11/17(火) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月18日
+ 翌日
+前日 
+平均G数	3,271
+勝率	142/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロット ソードアート・オンラインⅡ	1,924	6,059	4/8	110.6%
+スマスロ 甲鉄城のカバネリ 海門決戦	1,799	5,856	8/13	110.2%
+スマスロ サンダーV	1,505	3,084	1/2	116.3%
+Lパチスロ革命機ヴァルヴレイヴ	1
+MinRepo variety rows: 17
+Machine page 1/46: スロット ソードアート・オンラインⅡ rows=8
+Machine page 2/46: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 3/46: スマスロ サンダーV rows=2
+Machine page 4/46: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 5/46: Lアズールレーン THE ANIMATION rows=3
+Machine page 6/46: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 7/46: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 9/46: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 10/46: スマスロ 攻殻機動隊 rows=4
+Machine page 11/46: L魔法少女にあこがれて rows=4
+Machine page 12/46: スマスロ ハナビ rows=3
+Machine page 13/46: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 14/46: スマスロモンキーターンV rows=9
+Machine page 16/46: スマスロ リコリス・リコイル rows=16
+Machine page 17/46: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 19/46: スマスロ スーパーリオエース2 rows=3
+Machine page 20/46: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 21/46: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 23/46: スマスロ化物語 rows=3
+Machine page 24/46: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 26/46: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 27/46: スマスロ モンスターハンターライズ rows=8
+Machine page 28/46: スマスロ ラグナドール rows=4
+Machine page 29/46: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 31/46: いざ！番長 rows=3
+Machine page 32/46: スマスロ獣王 rows=13
+Machine page 34/46: L東京喰種 rows=31
+Machine page 35/46: 真打 吉宗 rows=8
+Machine page 36/46: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 37/46: スマスロ タコスロ rows=2
+Machine page 38/46: Lパチスロ彼女、お借りします rows=4
+Machine page 39/46: Lスマスロ北斗の拳 rows=3
+Machine page 40/46: スロット ワールドダイスター rows=4
+Machine page 41/46: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 42/46: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 44/46: 戦国コレクション6 rows=4
+Machine page 45/46: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 46/46: スマスロ やじきた道中記参る！ rows=3
+MinRepo category summary: categories= 46 parsed_rows= 290 positive_rows= 89 failed= 0 failed_sample= 
+Backfilled 2026-11-17: positive_rows=89, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3475785/ html_bytes= 78999 category_links= 48 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/16(月) アイランド足利店
+11/16(月) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月17日
+ 翌日
+前日 
+総差枚	+36,348
+平均差枚	+84
+平均G数	3,263
+勝率	152/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+スロット ワールドダイスター	2,674	5,731	3/4	115.6%
+スマスロ サンダーV	2,279	3,799	2/2	120%
+スマスロ タコスロ	1,558	5,156	1/2	110.1%
+L魔法少女にあこがれて	
+MinRepo variety rows: 17
+Machine page 1/48: スロット ワールドダイスター rows=4
+Machine page 2/48: スマスロ サンダーV rows=2
+Machine page 3/48: スマスロ タコスロ rows=2
+Machine page 4/48: L魔法少女にあこがれて rows=4
+Machine page 5/48: スマスロ獣王 rows=13
+Machine page 6/48: スマスロ ミリオンゴッド-神々の軌跡- rows=8
+Machine page 7/48: スマスロ ハナビ rows=3
+Machine page 8/48: スマスロ やじきた道中記参る！ rows=3
+Machine page 10/48: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 11/48: Lパチスロ革命機ヴァルヴレイヴ rows=8
+Machine page 12/48: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 13/48: スマスロ モンスターハンターライズ rows=8
+Machine page 14/48: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 15/48: スマスロモンキーターンV rows=9
+Machine page 16/48: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 17/48: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 18/48: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 19/48: L東京喰種 rows=31
+Machine page 20/48: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 22/48: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 24/48: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 27/48: いざ！番長 rows=3
+Machine page 28/48: Lパチスロ彼女、お借りします rows=4
+Machine page 29/48: スマスロ リコリス・リコイル rows=16
+Machine page 30/48: スマスロ化物語 rows=3
+Machine page 31/48: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 32/48: Lアズールレーン THE ANIMATION rows=3
+Machine page 33/48: 真打 吉宗 rows=8
+Machine page 34/48: スマスロ 攻殻機動隊 rows=4
+Machine page 35/48: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 36/48: Lスマスロ北斗の拳 rows=3
+Machine page 38/48: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 39/48: 戦国コレクション6 rows=4
+Machine page 40/48: スロット ソードアート・オンラインⅡ rows=8
+Machine page 41/48: スマスロ ラグナドール rows=4
+Machine page 44/48: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 45/48: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 46/48: スマスロ スーパーリオエース2 rows=3
+Machine page 47/48: スマスロ新鬼武者3 rows=1
+Machine page 48/48: Lスマスロとある魔術の禁書目録 rows=1
+MinRepo category summary: categories= 48 parsed_rows= 292 positive_rows= 96 failed= 0 failed_sample= 
+Backfilled 2026-11-16: positive_rows=96, parsed_rows=292
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3472180/ html_bytes= 70094 category_links= 45 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/15(日) アイランド足利店
+11/15(日) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月16日
+ 翌日
+前日 
+総差枚	+93,908
+平均差枚	+216
+平均G数	5,809
+勝率	174/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+いざ！番長	7,891	9,834	3/3	126.7%
+Lパチスロ革命機ヴァルヴレイヴ2	2,694	9,288	5/8	109.7%
+スマスロ ゴッドイーター リザレクション	2,436	4,669	5/8	117.4%
+ス
+MinRepo variety rows: 17
+Machine page 1/45: いざ！番長 rows=3
+Machine page 2/45: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 3/45: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 4/45: スマスロ ラグナドール rows=4
+Machine page 5/45: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 6/45: スマスロ やじきた道中記参る！ rows=3
+Machine page 7/45: スマスロ モンスターハンターライズ rows=8
+Machine page 8/45: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 10/45: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 11/45: スマスロ 攻殻機動隊 rows=4
+Machine page 12/45: 真打 吉宗 rows=8
+Machine page 13/45: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 14/45: 戦国コレクション6 rows=4
+Machine page 15/45: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 16/45: スマスロ獣王 rows=13
+Machine page 17/45: L東京喰種 rows=31
+Machine page 20/45: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 21/45: スマスロ ハナビ rows=3
+Machine page 22/45: L魔法少女にあこがれて rows=4
+Machine page 24/45: スロット ワールドダイスター rows=4
+Machine page 25/45: Lパチスロ彼女、お借りします rows=4
+Machine page 27/45: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 28/45: Lスマスロ北斗の拳 rows=3
+Machine page 30/45: スマスロ タコスロ rows=2
+Machine page 31/45: スマスロ化物語 rows=3
+Machine page 32/45: スマスロモンキーターンV rows=9
+Machine page 33/45: スロット ソードアート・オンラインⅡ rows=8
+Machine page 34/45: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 35/45: スマスロ サンダーV rows=2
+Machine page 36/45: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 37/45: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 38/45: スマスロ ミリオンゴッド-神々の軌跡- rows=16
+Machine page 39/45: スマスロ リコリス・リコイル rows=16
+Machine page 40/45: スマスロ スーパーリオエース2 rows=3
+Machine page 43/45: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 44/45: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 45/45: Lアズールレーン THE ANIMATION rows=3
+MinRepo category summary: categories= 45 parsed_rows= 290 positive_rows= 115 failed= 0 failed_sample= 
+Backfilled 2026-11-15: positive_rows=115, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182377 content_type= text/html; charset=UTF-8
+MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
+MinRepo browser detail: url= https://min-repo.com/3470236/ html_bytes= 68301 category_links= 45 preview= スロット差枚データ 高速・詳細レポート
+ 
+ 
+ 
+ﾗﾝｷﾝｸﾞ
+ 
+お問合せ
+ 
+閲覧履歴
+ 
+お気に入り
+ 
+ﾊﾟﾁﾝｺ版
+HOME »栃木県 »足利市 »11/14(土) アイランド足利店
+11/14(土) アイランド足利店
+ アイランド足利店　 栃木県
+ 2026年11月15日
+ 翌日
+前日 
+状況	旧イベント日
+（4のつく日）
+総差枚	+79,336
+平均差枚	+183
+平均G数	7,074
+勝率	206/434
+換金率・口コミ	みんパチ
+過去の結果	レポート一覧
+旧イベント日	0のつく日、4のつく日
+
+※追加・修正する必要がある場合は
+お問い合わせください
+
+パチンコ版	11月14日のパチンコレポート
+栃木県の穴場ホールはこちら>>
+※前代未聞のヤバい情報を配信中※
+ 全台データ一覧・差枚ランキング
+機種別
+バラエティ
+末尾別
+機種別データ（2台以上設置機種）
+差枚順 | G数順 | 台数順
+機種	平均差枚	平均G数	勝率	出率
+Lアズールレーン THE ANIMATION	2,565	6,388	2/3	113.4%
+Lパチスロ彼女、お借りします	2,383	7,191	
+MinRepo variety rows: 17
+Machine page 1/45: Lアズールレーン THE ANIMATION rows=3
+Machine page 2/45: Lパチスロ彼女、お借りします rows=4
+Machine page 3/45: スマスロ タコスロ rows=2
+Machine page 4/45: Lスマスロ北斗の拳 rows=3
+Machine page 5/45: スマスロ獣王 rows=13
+Machine page 6/45: スマスロ モンスターハンターライズ:サンブレイク rows=8
+Machine page 7/45: スロットVivy‐Fluorite Eye’s Song‐ rows=4
+Machine page 9/45: L青春ブタ野郎はバニーガール先輩の夢を見ない rows=8
+Machine page 10/45: スマスロ ゴッドイーター リザレクション rows=8
+Machine page 12/45: スマスロ ミリオンゴッド-神々の軌跡- rows=16
+Machine page 14/45: スマスロ リコリス・リコイル rows=16
+Machine page 17/45: スマスロ ハナビ rows=3
+Machine page 18/45: スマスロ 甲鉄城のカバネリ 海門決戦 rows=13
+Machine page 19/45: スマスロモンキーターンV rows=9
+Machine page 20/45: Lパチスロ かぐや様は告らせたい rows=4
+Machine page 21/45: Lパチスロ ゴジラ対エヴァンゲリオン2 rows=4
+Machine page 22/45: スマスロ化物語 rows=3
+Machine page 23/45: L東京喰種 rows=31
+Machine page 24/45: スマスロ スーパーリオエース2 rows=3
+Machine page 25/45: スマスロ とある魔術の禁書目録2 rows=8
+Machine page 26/45: スマスロ サンダーV rows=2
+Machine page 27/45: いざ！番長 rows=3
+Machine page 28/45: スロット ソードアート・オンラインⅡ rows=8
+Machine page 30/45: Lパチスロ炎炎ノ消防隊2 rows=8
+Machine page 31/45: スマスロ モンスターハンターライズ rows=8
+Machine page 33/45: 真打 吉宗 rows=8
+Machine page 34/45: Lパチスロ革命機ヴァルヴレイヴ2 rows=8
+Machine page 36/45: 戦国コレクション6 rows=4
+Machine page 37/45: スマスロ マギアレコード 魔法少女まどか☆マギカ外伝 rows=18
+Machine page 38/45: L聖闘士星矢 黄金十二宮 rows=8
+Machine page 39/45: スマスロ やじきた道中記参る！ rows=3
+Machine page 40/45: L魔法少女にあこがれて rows=4
+Machine page 41/45: スマスロ 攻殻機動隊 rows=4
+Machine page 42/45: L戦国乙女5 業火を穿つ宿焔の双刃 rows=13
+Machine page 43/45: スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION rows=3
+Machine page 44/45: スロット ワールドダイスター rows=4
+Machine page 45/45: スマスロ ラグナドール rows=4
+MinRepo category summary: categories= 45 parsed_rows= 290 positive_rows= 111 failed= 0 failed_sample= 
+Backfilled 2026-11-14: positive_rows=111, parsed_rows=290
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-13: みんレポに2026-11-13のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-12: みんレポに2026-11-12のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-11: みんレポに2026-11-11のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-10: みんレポに2026-11-10のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-09: みんレポに2026-11-09のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-08: みんレポに2026-11-08のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-07: みんレポに2026-11-07のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-06: みんレポに2026-11-06のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-05: みんレポに2026-11-05のレポートがまだ掲載されていません。公開後の再実行が必要です。
+MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 12912 content_type= text/html; charset=UTF-8
+Backfill failed for 2026-11-04: みんレポに2026-11-04のレポートがまだ掲載されていません。公開後の再実行が必要です。
+Historical backfill summary: completed=18 already_present=0 failed=11
+Backfill failures: 2026-11-30: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) | 2026-11-13: みんレポに2026-11-13のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-12: みんレポに2026-11-12のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-11: みんレポに2026-11-11のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-10: みんレポに2026-11-10のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-09: みんレポに2026-11-09のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-08: みんレポに2026-11-08のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-07: みんレポに2026-11-07のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-06: みんレポに2026-11-06のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-05: みんレポに2026-11-05のレポートがまだ掲載されていません。公開後の再実行が必要です。 | 2026-11-04: みんレポに2026-11-04のレポートがまだ掲載されていません。公開後の再実行が必要です。
