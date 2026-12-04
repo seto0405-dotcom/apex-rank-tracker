@@ -289,10 +289,10 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
     # Archive links are commonly rendered as 【11/13(金)】, so do not
     # require the date to be the first character of the anchor text.
     date_pattern = re.compile(
-        rf"(?<!\\d){re.escape(date_label)}(?=$|[\\s　（(】])"
+        rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])"
     )
     for link in soup.find_all("a", href=True):
-        label = link.get_text(" ", strip=True)
+        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
         if date_pattern.search(label):
             report_url = urljoin(REPORT_LIST_URL, link["href"])
             if "min-repo.com/" in report_url:
