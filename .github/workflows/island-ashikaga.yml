@@ -9,7 +9,6 @@ on:
       - ".github/workflows/island-ashikaga.yml"
       - "island_ashikaga/main.py"
       - "island_ashikaga/backfill_history.py"
-      - "island_ashikaga/main.py"
       - "island_ashikaga/build_site.py"
       - "island_ashikaga/requirements.txt"
 
@@ -72,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add island_ashikaga/output/ island_ashikaga/history/
+          git add island_ashikaga/output/ island_ashikaga/history/ island_ashikaga/inventory/
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
