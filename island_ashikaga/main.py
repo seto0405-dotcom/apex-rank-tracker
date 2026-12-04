@@ -80,10 +80,9 @@ def get_reader_text(url: str) -> str:
 
 
 def markdown_cell(value: str) -> str:
-    value = re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value)
-    value = re.sub(r"[*_`]", "", value)
+    value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
+    value = re.sub(r"[*_\`]", "", value)
     return value.strip()
-
 
 def collect_rows(target_date: str) -> tuple[list[dict], str]:
     report_url = find_report_url(target_date)
