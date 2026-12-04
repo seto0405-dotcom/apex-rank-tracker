@@ -9,6 +9,7 @@ on:
       - ".github/workflows/island-ashikaga.yml"
       - "island_ashikaga/main.py"
       - "island_ashikaga/backfill_history.py"
+      - "island_ashikaga/main.py"
       - "island_ashikaga/build_site.py"
       - "island_ashikaga/requirements.txt"
 
