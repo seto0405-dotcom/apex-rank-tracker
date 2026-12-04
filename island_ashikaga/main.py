@@ -121,20 +121,45 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
             all_response = page.goto(
                 all_machine_url, wait_until="domcontentloaded", timeout=60000
             )
+            response_body = b""
+            response_content_type = ""
+            if all_response:
+                try:
+                    response_body = all_response.body()
+                    response_content_type = all_response.headers.get("content-type", "")
+                except Exception as body_error:
+                    print("MinRepo all-machine response body diagnostic:", repr(body_error))
             print(
                 "MinRepo all-machine navigation diagnostic:",
                 "status=", all_response.status if all_response else None,
                 "url=", page.url,
+                "response_bytes=", len(response_body),
+                "content_type=", response_content_type,
             )
             page.wait_for_load_state("domcontentloaded", timeout=30000)
-            page.locator("table tr td").first.wait_for(timeout=30000)
+            page.wait_for_timeout(5000)
             html = page.content()
             soup = BeautifulSoup(html, "html.parser")
+            table_count = len(soup.find_all("table"))
             row_count = sum(
                 1 for row in soup.select("table tr")
                 if len(row.find_all(["td", "th"])) >= 5
             )
-            print("MinRepo Chromium click diagnostic: url=", page.url, "table_rows=", row_count)
+            body_text = page.locator("body").inner_text(timeout=10000)[:1200]
+            print(
+                "MinRepo all-machine page inspection:",
+                "title=", page.title(),
+                "html_bytes=", len(html.encode("utf-8")),
+                "table_count=", table_count,
+                "table_rows=", row_count,
+                "body_preview=", re.sub(r"\\s+", " ", body_text),
+                "html_preview=", re.sub(r"\\s+", " ", html)[:1000],
+            )
+            if row_count < 300:
+                raise RuntimeError(
+                    f"全台データページの表を確認できません（表数={table_count}、行数={row_count}）。"
+                    "Actionsログのbody_preview/html_previewで返却内容を確認してください。"
+                )
             if row_count < 300:
                 raise RuntimeError(
                     f"リンククリック後も全台データを十分に読み取れませんでした（{row_count}行）。"
