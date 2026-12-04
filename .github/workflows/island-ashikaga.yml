@@ -10,6 +10,9 @@ on:
       - "island_ashikaga/main.py"
       - "island_ashikaga/requirements.txt"
 
+permissions:
+  contents: write
+
 concurrency:
   group: island-ashikaga-daily
   cancel-in-progress: false
