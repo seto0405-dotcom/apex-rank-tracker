@@ -39,6 +39,7 @@ jobs:
         run: python -m playwright install chromium
 
       - name: Collect yesterday's positive machines
+        continue-on-error: true
         run: |
           mkdir -p island_ashikaga/output island_ashikaga/history
           set -o pipefail
