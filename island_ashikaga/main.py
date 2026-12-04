@@ -333,6 +333,55 @@ def read_manual_event_info(target_date: str) -> list[str]:
     return events
 
 
+
+def get_pworld_new_slot_machines() -> list[str] | None:
+    """Read P-WORLD's new-machine badges from the slot section only.
+
+    None means the source could not be checked; an empty list means no
+    new-machine badge was shown on the page.
+    """
+    url = "https://www.p-world.co.jp/tochigi/island-ashikaga.htm"
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+        slot_heading = None
+        for image in soup.find_all("img"):
+            alt = (image.get("alt") or "").strip()
+            if "スロット機種" in alt:
+                slot_heading = image
+                break
+        if slot_heading is None:
+            raise RuntimeError("P-WORLDのスロット機種欄を検出できません")
+
+        names: list[str] = []
+        for badge in slot_heading.find_all_next("img"):
+            if (badge.get("alt") or "").strip() != "新台":
+                continue
+            item = badge.find_parent("li")
+            if item is None:
+                parent = badge.parent
+                for _ in range(4):
+                    if parent is None:
+                        break
+                    if parent.find("a"):
+                        item = parent
+                        break
+                    parent = parent.parent
+            if item is None:
+                continue
+            for anchor in item.find_all("a", href=True):
+                name = re.sub(r"\\s+", " ", anchor.get_text(" ", strip=True)).strip()
+                if name and name not in names:
+                    names.append(name)
+                    break
+        print(f"P-WORLD new slot machine badges: {len(names)}")
+        return names
+    except Exception as exc:
+        print("P-WORLD new slot machine check failed:", repr(exc))
+        return None
+
+
 def read_history_count(machine: str, number: int, target_date: str) -> int:
     """Count recorded positive days in the 30 calendar days ending target_date."""
     end_date = datetime.strptime(target_date, "%Y-%m-%d").date()
@@ -481,8 +530,18 @@ def main() -> None:
     # Event labels are entered manually in island_ashikaga/events.csv.
     event_items = read_manual_event_info(target)
     event_display = event_items or ["掲載情報なし"]
+    new_slot_machines = get_pworld_new_slot_machines()
+    if new_slot_machines is None:
+        new_slot_display = ["未確認（P-WORLDを取得できませんでした）"]
+    elif new_slot_machines:
+        new_slot_display = [f"新台表示あり：{name}" for name in new_slot_machines]
+    else:
+        new_slot_display = ["新台表示なし（P-WORLD掲載情報）"]
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
+        "【スロット新台入替】",
+        *[f"・{item}" for item in new_slot_display],
+        "確認元：https://www.p-world.co.jp/tochigi/island-ashikaga.htm",
         "【取材名・イベント（特定日）】",
         *[f"・{item}" for item in event_display],
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
@@ -520,6 +579,10 @@ def main() -> None:
     # Markdown report uses the data date as the clickable link label.
     md_lines = [
         f"# アイランド足利店｜{target} 前日プラス台",
+        "",
+        "## スロット新台入替",
+        *[f"- {item}" for item in new_slot_display],
+        "- 確認元：[P-WORLD アイランド足利店](https://www.p-world.co.jp/tochigi/island-ashikaga.htm)",
         "",
         "## 取材名・イベント（特定日）",
         *[f"- {item}" for item in event_display],
