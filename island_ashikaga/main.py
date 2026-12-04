@@ -34,6 +34,7 @@ def parse_int(value: str) -> int | None:
 
 
 def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup:
+    """Fetch a MinRepo page; fall back to Chromium when the HTTP response is empty."""
     client = session or requests
     response = client.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
@@ -44,11 +45,55 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
         "bytes=", len(response.content),
         "content_type=", response.headers.get("Content-Type", ""),
     )
-    if not response.content.strip():
-        raise RuntimeError(
-            f"みんレポが空のページを返しました（status={response.status_code}）。"
-        )
-    return BeautifulSoup(response.content, "html.parser")
+    if response.content.strip():
+        return BeautifulSoup(response.content, "html.parser")
+
+    print("MinRepo HTTP response was empty; retrying with Chromium.")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+        try:
+            context = browser.new_context(
+                locale="ja-JP",
+                timezone_id="Asia/Tokyo",
+                user_agent=HEADERS["User-Agent"],
+                extra_http_headers={
+                    "Accept-Language": HEADERS["Accept-Language"],
+                    "Referer": "https://min-repo.com/",
+                },
+            )
+            page = context.new_page()
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=15000)
+            except Exception:
+                pass
+            # MinRepo sometimes releases the real page after its AJAX access check.
+            try:
+                with page.expect_response(
+                    lambda item: "admin-ajax.php" in item.url and item.request.method == "POST",
+                    timeout=10000,
+                ) as ajax_info:
+                    page.reload(wait_until="domcontentloaded", timeout=60000)
+                print("MinRepo fallback access-check:", ajax_info.value.status)
+            except Exception as exc:
+                print("MinRepo fallback access-check wait:", repr(exc))
+            for attempt in range(1, 4):
+                page.wait_for_timeout(1500 * attempt)
+                html = page.content()
+                if len(html.encode("utf-8")) > 1000 and page.locator("body").inner_text().strip():
+                    print(
+                        "MinRepo Chromium fallback:",
+                        "url=", page.url,
+                        "html_bytes=", len(html.encode("utf-8")),
+                    )
+                    return BeautifulSoup(html, "html.parser")
+                print(f"Chromium page still empty; reload attempt {attempt}/3")
+                page.reload(wait_until="domcontentloaded", timeout=60000)
+            raise RuntimeError(
+                "みんレポの一覧ページをHTTP・Chromiumの両方で取得できませんでした。"
+            )
+        finally:
+            browser.close()
 
 
 def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
