@@ -102,21 +102,30 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
                 "html_preview=", re.sub(r"\\s+", " ", html_before_click)[:600],
             )
 
-            # MinRepo's own link click is intentionally used instead of directly
-            # requesting ?kishu=all; the direct request returns an empty body in CI.
+            # Read MinRepo's own all-machine URL after the access-check has
+            # completed, then navigate in the same browser context so its cookies
+            # are retained. The link may open a new tab, so clicking it and waiting
+            # on the original page can leave us on the detail page.
             link = page.locator('a[href*="kishu=all"]').first
             if link.count() == 0:
                 link = page.get_by_role("link", name=re.compile("全台データ一覧")).first
             if link.count() == 0:
                 raise RuntimeError("レポート内に「全台データ一覧」リンクが見つかりません。")
 
-            try:
-                with page.expect_navigation(wait_until="domcontentloaded", timeout=30000):
-                    link.click()
-            except Exception:
-                # Some page variants update the URL without a conventional navigation.
-                link.click(timeout=10000) if page.url == report_url else None
+            href = link.get_attribute("href")
+            if not href:
+                raise RuntimeError("全台データ一覧リンクのURLを取得できません。")
+            all_machine_url = urljoin(page.url, href)
+            print("MinRepo all-machine link diagnostic: href=", all_machine_url)
 
+            all_response = page.goto(
+                all_machine_url, wait_until="domcontentloaded", timeout=60000
+            )
+            print(
+                "MinRepo all-machine navigation diagnostic:",
+                "status=", all_response.status if all_response else None,
+                "url=", page.url,
+            )
             page.wait_for_load_state("domcontentloaded", timeout=30000)
             page.locator("table tr td").first.wait_for(timeout=30000)
             html = page.content()
