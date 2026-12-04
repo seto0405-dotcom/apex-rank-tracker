@@ -5,18 +5,23 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
 JST = timezone(timedelta(hours=9))
-HALL_ID = "2923"
-BASE_URL = "https://www.slo-map.com/halls"
+REPORT_LIST_URL = "https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/"
 OUT_DIR = Path("island_ashikaga/output")
 HISTORY_DIR = Path("island_ashikaga/history")
-EXCLUDE_KEYWORDS = ("ジャグラー", "沖ドキ", "沖ドキ!")
+EXCLUDE_KEYWORDS = ("ジャグラー", "沖ドキ")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; IslandAshikagaDailyReport/1.0)"
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+    "Referer": "https://min-repo.com/",
 }
 
 
@@ -26,64 +31,77 @@ def parse_int(value: str) -> int | None:
     return int(match.group()) if match else None
 
 
-def collect_rows(target_date: str) -> list[dict]:
-    url = f"{BASE_URL}/{HALL_ID}/data/{target_date}"
+def get_soup(url: str) -> BeautifulSoup:
     response = requests.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
+    return BeautifulSoup(response.text, "html.parser")
 
-    soup = BeautifulSoup(response.text, "html.parser")
+
+def find_report_url(target_date: str) -> str:
+    """Find the exact day's report from the Island Ashikaga report list."""
+    target = datetime.strptime(target_date, "%Y-%m-%d").date()
+    date_label = f"{target.month}/{target.day}"
+    soup = get_soup(REPORT_LIST_URL)
+
+    for link in soup.find_all("a", href=True):
+        label = link.get_text(" ", strip=True)
+        if label.startswith(date_label):
+            report_url = urljoin(REPORT_LIST_URL, link["href"])
+            if "min-repo.com/" in report_url:
+                return report_url
+
+    raise RuntimeError(
+        f"みんレポに{target_date}のレポートがまだ掲載されていません。"
+        "公開後の再実行が必要です。"
+    )
+
+
+def collect_rows(target_date: str) -> tuple[list[dict], str]:
+    report_url = find_report_url(target_date)
+    data_url = f"{report_url}?kishu=all"
+    soup = get_soup(data_url)
+
     matches = []
+    parsed_count = 0
 
+    # The all-machine page has columns: machine, machine number, medal difference,
+    # games, and payout rate. Repeated header rows are skipped automatically.
     for table in soup.find_all("table"):
-        rows = table.find_all("tr")
-        if not rows:
-            continue
-
-        header_cells = rows[0].find_all(["th", "td"])
-        headers = [cell.get_text(" ", strip=True) for cell in header_cells]
-        normalized = [h.replace(" ", "") for h in headers]
-
-        def find_col(words: tuple[str, ...]) -> int | None:
-            for i, header in enumerate(normalized):
-                if any(word in header for word in words):
-                    return i
-            return None
-
-        no_col = find_col(("台番号", "台番"))
-        name_col = find_col(("機種名",))
-        diff_col = find_col(("差枚数", "差枚"))
-        if no_col is None or name_col is None or diff_col is None:
-            continue
-
-        for tr in rows[1:]:
+        for tr in table.find_all("tr"):
             cells = tr.find_all(["td", "th"])
-            if max(no_col, name_col, diff_col) >= len(cells):
+            if len(cells) < 5:
                 continue
-            number_text = cells[no_col].get_text(" ", strip=True)
-            machine = cells[name_col].get_text(" ", strip=True)
-            diff_text = cells[diff_col].get_text(" ", strip=True)
-            number = parse_int(number_text)
-            diff = parse_int(diff_text)
-            if number is None or not machine or diff is None:
+
+            machine = cells[0].get_text(" ", strip=True)
+            number = parse_int(cells[1].get_text(" ", strip=True))
+            diff = parse_int(cells[2].get_text(" ", strip=True))
+
+            if not machine or number is None or diff is None:
                 continue
+
+            parsed_count += 1
+
             if diff <= 0:
                 continue
             if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
                 continue
+
             matches.append({"machine": machine, "number": number, "diff": diff})
 
-    unique = {(r["number"], r["machine"]): r for r in matches}
-    result = sorted(unique.values(), key=lambda r: (-r["diff"], r["number"]))
-    if not result:
+    # Protect against silently saving a partial page if the site's layout changes.
+    if parsed_count < 300:
         raise RuntimeError(
-            f"No qualifying rows parsed for {target_date}. "
-            "The page may not be published yet or its layout may have changed."
+            f"全台データを十分に読み取れませんでした（{parsed_count}台）。"
+            "みんレポのページ構成変更や取得制限の可能性があります。"
         )
-    return result
+
+    unique = {(row["number"], row["machine"]): row for row in matches}
+    result = sorted(unique.values(), key=lambda row: (-row["diff"], row["number"]))
+    return result, data_url
 
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
-    """Count positive days for this exact machine number in the 30 calendar days ending target_date."""
+    """Count recorded positive days in the 30 calendar days ending target_date."""
     end_date = datetime.strptime(target_date, "%Y-%m-%d").date()
     start_date = end_date - timedelta(days=29)
     count = 0
@@ -114,10 +132,9 @@ def save_history(rows: list[dict], target_date: str) -> None:
 def main() -> None:
     now = datetime.now(JST)
     target = (now.date() - timedelta(days=1)).isoformat()
-    url = f"{BASE_URL}/{HALL_ID}/data/{target}"
-    rows = collect_rows(target)
+    rows, source_url = collect_rows(target)
 
-    # Save today's source rows so future runs can calculate the rolling 30-day count.
+    # Save positive, non-excluded rows so future runs can calculate the rolling count.
     save_history(rows, target)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -125,29 +142,39 @@ def main() -> None:
     txt_path = OUT_DIR / f"{target}.txt"
 
     with csv_path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff", "positive_days_30d"])
+        writer = csv.DictWriter(
+            f, fieldnames=["machine", "number", "diff", "positive_days_30d"]
+        )
         writer.writeheader()
         for row in rows:
             writer.writerow({
                 **row,
-                "positive_days_30d": read_history_count(row["machine"], row["number"], target),
+                "positive_days_30d": read_history_count(
+                    row["machine"], row["number"], target
+                ),
             })
 
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
-        "※過去30日回数は、記録済みデータ内で同じ機種・同じ台番号がプラスだった日数",
+        "※過去30日回数は、保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
         "",
     ]
+    current_machine = None
     for row in rows:
+        if row["machine"] != current_machine:
+            if current_machine is not None:
+                lines.append("")
+            current_machine = row["machine"]
+            lines.append(current_machine)
         count = read_history_count(row["machine"], row["number"], target)
-        lines.extend([
-            row["machine"],
-            f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）',
-        ])
-    lines.extend(["", f"合計：{len(rows)}台", f"データ元：{url}"])
+        lines.append(
+            f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
+        )
 
+    lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     print(f"Collected {len(rows)} positive machines for {target}")
     print(txt_path.read_text(encoding="utf-8"))
 
