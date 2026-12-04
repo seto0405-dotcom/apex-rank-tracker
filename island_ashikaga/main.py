@@ -189,57 +189,95 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
 
 
 def collect_rows(target_date: str) -> tuple[list[dict], str]:
-    # Keep cookies between the report-list, report-detail, and all-machine requests.
+    """Collect each machine category separately; the ?kishu=all endpoint can be blank in Actions."""
     session = requests.Session()
     session.headers.update(HEADERS)
     report_url = find_report_url(target_date, session)
+    report_soup = get_soup(report_url, session)
 
-    # Open the normal report first; the all-machine link may rely on its session cookies.
-    get_soup(report_url, session)
-    data_url = f"{report_url}?kishu=all"
-    try:
-        soup = get_soup(data_url, session)
-    except RuntimeError as request_error:
-        print("Plain HTTP could not retrieve the all-machine page:", request_error)
-        soup = get_browser_soup(report_url, data_url)
+    # MinRepo exposes a separate ?kishu=<machine name> page for every category.
+    # Those pages contain individual machine numbers and differences even when
+    # the combined ?kishu=all page returns an empty response to GitHub Actions.
+    category_urls: dict[str, str] = {}
+    for link in report_soup.select('a[href*="kishu="]'):
+        href = link.get("href", "")
+        category_url = urljoin(report_url, href)
+        query = parse_qs(urlsplit(category_url).query)
+        machine_values = query.get("kishu", [])
+        if not machine_values:
+            continue
+        machine = machine_values[0].strip()
+        if not machine or machine.lower() == "all":
+            continue
+        category_urls[machine] = category_url
 
-    matches = []
-    parsed_count = 0
-
-    # The all-machine page has columns: machine, machine number, medal difference,
-    # games, and payout rate. Repeated header rows are skipped automatically.
-    for table in soup.find_all("table"):
-        for tr in table.find_all("tr"):
-            cells = tr.find_all(["td", "th"])
-            if len(cells) < 5:
-                continue
-
-            machine = cells[0].get_text(" ", strip=True)
-            number = parse_int(cells[1].get_text(" ", strip=True))
-            diff = parse_int(cells[2].get_text(" ", strip=True))
-
-            if not machine or number is None or diff is None:
-                continue
-
-            parsed_count += 1
-
-            if diff <= 0:
-                continue
-            if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
-                continue
-
-            matches.append({"machine": machine, "number": number, "diff": diff})
-
-    # Protect against silently saving a partial page if the site's layout changes.
-    if parsed_count < 300:
+    if len(category_urls) < 20:
         raise RuntimeError(
-            f"全台データを十分に読み取れませんでした（{parsed_count}台）。"
-            "みんレポのページ構成変更や取得制限の可能性があります。"
+            f"機種別データへのリンクが少なすぎます（{len(category_urls)}件）。"
+            "レポートページの構成変更の可能性があります。"
+        )
+
+    matches: list[dict] = []
+    parsed_count = 0
+    failed_categories: list[str] = []
+
+    for index, (machine, category_url) in enumerate(category_urls.items(), start=1):
+        if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
+            print(f"Skipping excluded category: {machine}")
+            continue
+
+        try:
+            soup = get_soup(category_url, session)
+        except Exception as exc:
+            failed_categories.append(f"{machine}: {exc}")
+            continue
+
+        category_rows = 0
+        for table in soup.find_all("table"):
+            for tr in table.find_all("tr"):
+                cells = tr.find_all(["td", "th"])
+                if len(cells) < 4:
+                    continue
+
+                number = parse_int(cells[0].get_text(" ", strip=True))
+                diff = parse_int(cells[1].get_text(" ", strip=True))
+                if number is None or diff is None:
+                    continue
+
+                # The category page's first data table is per-machine data.
+                # Date/history tables do not have a numeric machine number in column 1.
+                parsed_count += 1
+                category_rows += 1
+                if diff > 0:
+                    matches.append({
+                        "machine": machine,
+                        "number": number,
+                        "diff": diff,
+                    })
+
+        if category_rows == 0:
+            failed_categories.append(f"{machine}: 台別データ0件")
+        print(
+            f"Category {index}/{len(category_urls)}: {machine} "
+            f"rows={category_rows}"
+        )
+
+    if failed_categories:
+        print("Category retrieval warnings:", " | ".join(failed_categories[:20]))
+
+    # Fail closed: never publish a partial report as if it were complete.
+    if parsed_count < 300 or failed_categories:
+        raise RuntimeError(
+            f"機種別ページから十分な台別データを取得できませんでした"
+            f"（取得={parsed_count}台、機種リンク={len(category_urls)}件、"
+            f"失敗={len(failed_categories)}件）。"
+            "不完全な集計は保存しません。"
         )
 
     unique = {(row["number"], row["machine"]): row for row in matches}
     result = sorted(unique.values(), key=lambda row: (-row["diff"], row["number"]))
-    return result, data_url
+    source_url = report_url + "（機種別ページを個別取得）"
+    return result, source_url
 
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
