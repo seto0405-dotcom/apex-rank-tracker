@@ -258,6 +258,7 @@ def main():
     make_change_chart(history)
     make_trend_chart(history, 7)
     make_trend_chart(history, 30)
+    make_x_post(history)
 
     print(f"Saved {len(rows)} rank rows for {date_str}")
     print(f"Percentage total: {sum(row['percentage'] for row in rows):.3f}%")
