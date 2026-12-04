@@ -367,6 +367,7 @@ def main() -> None:
                 "graph_url": row["graph_url"],
             })
 
+    target_day_label = datetime.strptime(target, "%Y-%m-%d").strftime("%-m/%-d")
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
@@ -389,13 +390,13 @@ def main() -> None:
             count = read_history_count(row["machine"], row["number"], target)
             lines.append(
                 f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
-                f'　グラフ：{row["graph_url"]}'
+                f'　{target_day_label}：{row["graph_url"]}'
             )
 
     lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Markdown report makes the 「グラフ」 label itself clickable.
+    # Markdown report uses the data date as the clickable link label.
     md_lines = [
         f"# アイランド足利店｜{target} 前日プラス台",
         "",
@@ -410,7 +411,7 @@ def main() -> None:
         for row in machine_rows:
             count = read_history_count(row["machine"], row["number"], target)
             md_lines.append(
-                f'- {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚「[グラフ]({row["graph_url"]})」）'
+                f'- {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚「[{target_day_label}]({row["graph_url"]})」）'
             )
     md_lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
