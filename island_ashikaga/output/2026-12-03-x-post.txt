@@ -7,6 +7,6 @@
 📌 差枚プラスは合計110台
 ※調査対象機種のみ（ジャグラー・沖ドキ除外）
 ▼全台データはこちら
-https://min-repo.com/3508390/
+https://github.com/slot-data-jp/slot-performance-tracker/blob/main/island_ashikaga/output/2026-12-03.md
 
 #アイランド足利店 #パチスロ #差枚
