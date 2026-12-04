@@ -354,21 +354,32 @@ def read_history_count(machine: str, number: int, target_date: str) -> int:
 
 
 def find_report_urls(target_dates: list[str], session: requests.Session) -> dict[str, str]:
-    """Resolve archive report URLs for many dates with one archive-page request."""
+    """Resolve report URLs for all requested dates from the store archive."""
     wanted = {
-        f"{datetime.strptime(day, '%Y-%m-%d').month}/{datetime.strptime(day, '%Y-%m-%d').day}": day
+        (datetime.strptime(day, "%Y-%m-%d").month,
+         datetime.strptime(day, "%Y-%m-%d").day): day
         for day in target_dates
     }
     soup = get_soup(REPORT_LIST_URL, session)
     found: dict[str, str] = {}
     for link in soup.find_all("a", href=True):
         label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
-        for date_label, day in wanted.items():
-            pattern = re.compile(rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])")
-            if pattern.search(label):
-                url = urljoin(REPORT_LIST_URL, link["href"])
-                if "min-repo.com/" in url:
-                    found[day] = url
+        # Archive labels look like "12/2(水)". Parse month/day explicitly;
+        # avoid fragile lookbehind expressions that can miss the anchor text.
+        match = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", label)
+        if not match:
+            continue
+        key = (int(match.group(1)), int(match.group(2)))
+        day = wanted.get(key)
+        if not day:
+            continue
+        url = urljoin(REPORT_LIST_URL, link["href"])
+        if urlsplit(url).netloc.endswith("min-repo.com"):
+            found[day] = url
+    print(
+        f"Resolved historical report links: {len(found)}/{len(target_dates)} dates",
+        "missing=", ",".join(day for day in target_dates if day not in found),
+    )
     return found
 
 
