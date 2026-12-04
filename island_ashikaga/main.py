@@ -310,34 +310,33 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
 
 
 def fetch_event_info(target_date: str) -> tuple[list[str], str]:
-    """Read the target day's published coverage/event schedule from Hall-Navi."""
+    """Read the target day's published event/coverage labels from Hall-Navi."""
     event_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
     response = requests.get(event_url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     soup = BeautifulSoup(response.content, "html.parser")
-    page_text = soup.get_text("\\n", strip=True)
-    section_marker = "過去スケジュール"
-    if section_marker not in page_text:
-        raise RuntimeError("Hall-Naviの過去スケジュール欄が見つかりません")
-    schedule = page_text.split(section_marker, 1)[1]
-    lines = [re.sub(r"\\s+", " ", line).strip() for line in schedule.splitlines()]
-    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\\s*[(（].*[)）])?$")
-    start = next((i for i, line in enumerate(lines) if date_pattern.match(line)), None)
-    if start is None:
+    page_text = soup.get_text("\n", strip=True)
+    lines = [re.sub(r"\s+", " ", line).strip() for line in page_text.splitlines()]
+    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\s*[(（].*[)）])?$")
+    start_index = next(
+        (i for i, line in enumerate(lines) if date_pattern.match(line)),
+        None,
+    )
+    if start_index is None:
         return [], event_url
-    events = []
-    for line in lines[start + 1:]:
-        if re.match(r"^\\d{1,2}/\\d{1,2}(?:\\s*[(（].*[)）])?$", line):
+
+    events: list[str] = []
+    for line in lines[start_index + 1:]:
+        if re.match(r"^\d{1,2}/\d{1,2}(?:\s*[(（].*[)）])?$", line):
             break
         if not line or line in events:
             continue
         if line.startswith(("店舗HP", "住所", "電話", "パチンコ台数", "スロット台数")):
             break
-        events.append(line)
-    # Keep the section strictly to event/coverage labels; avoid unrelated page text.
-    events = [item for item in events if len(item) <= 100]
+        if len(line) <= 100:
+            events.append(line)
     return events, event_url
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
@@ -444,7 +443,7 @@ def main() -> None:
         f"# アイランド足利店｜{target} 前日プラス台",
         "",
         "## 当日のイベント・取材",
-        *[f"- {item}" for item in event_display],
+        *[f"- [{item}]({event_source_url})" for item in event_items] if event_items else [f"- {event_display[0]}"],
         f"- 情報元：[ホールナビ]({event_source_url})",
         "",
         "- 差枚プラスのみ／ジャグラー・沖ドキ除外",
