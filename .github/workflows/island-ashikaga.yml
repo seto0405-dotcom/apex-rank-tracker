@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r island_ashikaga/requirements.txt
 
+      - name: Install Chromium for browser fallback
+        run: python -m playwright install --with-deps chromium
+
       - name: Collect yesterday's positive machines
         run: python island_ashikaga/main.py
 
