@@ -73,8 +73,8 @@ def get_reader_text(url: str) -> str:
     text = payload.get("data", {}).get("content", "")
     if not text.strip():
         raise RuntimeError(
-            f"Jina Reader returned empty content (status={response.status_code}, "
-            f"response_bytes={len(response.content)})."
+            "Jina Reader returned no data.content: "
+            f"status={response.status_code}, response={response.text[:1000]}"
         )
     return text
 
