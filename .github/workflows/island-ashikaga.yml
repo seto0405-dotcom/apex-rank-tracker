@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: island-ashikaga-daily
@@ -38,6 +40,9 @@ jobs:
       - name: Install Chromium for browser fallback
         run: python -m playwright install chromium
 
+      - name: Install Markdown renderer
+        run: pip install markdown
+
       # Build the previous 29 days of history BEFORE today's report so that
       # positive_days_30d is calculated from the complete available history.
       - name: Backfill missing history for the previous 29 days
@@ -52,6 +57,14 @@ jobs:
           set -o pipefail
           python island_ashikaga/main.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
 
+      - name: Build website from daily Markdown reports
+        run: python island_ashikaga/build_site.py
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
       - name: Commit report, history, and diagnostic log
         if: always()
         run: |
@@ -64,3 +77,7 @@ jobs:
             git commit -m "Update Island Ashikaga daily positive machines"
             git push
           fi
+
+      - name: Deploy website to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
