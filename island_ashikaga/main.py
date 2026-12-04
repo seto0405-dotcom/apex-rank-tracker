@@ -161,17 +161,23 @@ def main() -> None:
         "※過去30日回数は、保存済み履歴内で同じ機種・同じ台番号がプラスだった日数",
         "",
     ]
-    current_machine = None
+    grouped: dict[str, list[dict]] = {}
     for row in rows:
-        if row["machine"] != current_machine:
-            if current_machine is not None:
-                lines.append("")
-            current_machine = row["machine"]
-            lines.append(current_machine)
-        count = read_history_count(row["machine"], row["number"], target)
-        lines.append(
-            f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
-        )
+        grouped.setdefault(row["machine"], []).append(row)
+
+    ordered_groups = sorted(
+        grouped.items(),
+        key=lambda item: -max(row["diff"] for row in item[1]),
+    )
+    for group_index, (machine, machine_rows) in enumerate(ordered_groups):
+        if group_index:
+            lines.append("")
+        lines.append(machine)
+        for row in machine_rows:
+            count = read_history_count(row["machine"], row["number"], target)
+            lines.append(
+                f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
+            )
 
     lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
