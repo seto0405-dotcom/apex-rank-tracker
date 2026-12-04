@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 20 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "island_ashikaga/main.py"
+      - "island_ashikaga/requirements.txt"
+      - ".github/workflows/island-ashikaga.yml"
 
 concurrency:
   group: island-ashikaga-daily
