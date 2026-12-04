@@ -365,7 +365,30 @@ def save_history(rows: list[dict], target_date: str) -> None:
 def main() -> None:
     now = datetime.now(JST)
     target = (now.date() - timedelta(days=1)).isoformat()
-    rows, source_url = collect_rows(target)
+
+    # MinRepo may publish the previous day's report late. If yesterday is not
+    # listed yet, use the newest available report from the preceding 7 days
+    # instead of silently leaving the old report untouched.
+    last_error: Exception | None = None
+    for offset in range(0, 8):
+        candidate = (now.date() - timedelta(days=1 + offset)).isoformat()
+        try:
+            rows, source_url = collect_rows(candidate)
+            target = candidate
+            if offset:
+                print(
+                    f"Yesterday's report is not published yet; "
+                    f"using latest available report date {target}."
+                )
+            break
+        except RuntimeError as exc:
+            last_error = exc
+            print(f"Report unavailable for {candidate}: {exc}")
+    else:
+        raise RuntimeError(
+            "直近7日間のレポートを取得できませんでした。"
+        ) from last_error
+
     report_url = source_url.split("（", 1)[0]
     for row in rows:
         row["graph_url"] = f"{report_url}?num={row['number']}"
