@@ -94,7 +94,7 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                     machine = names[0].strip()
                     # The report footer also links to suffix summaries (0-9, z).
                     # They are not machine categories and must not enter the report.
-                    if machine and not re.fullmatch(r"(?:\\d+|z)", machine, re.IGNORECASE):
+                    if machine and not re.fullmatch(r"(?:\d+|z)", machine, re.IGNORECASE):
                         links[machine] = full_url
 
             print(
