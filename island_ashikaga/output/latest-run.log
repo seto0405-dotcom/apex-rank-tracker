@@ -2,7 +2,7 @@ Historical backfill summary: completed=0 already_present=29 failed=0
 MinRepo HTTP diagnostic: url= https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/ status= 200 bytes= 182824 content_type= text/html; charset=UTF-8
 Matched report date 2026-12-04: 12/4(金) -> https://min-repo.com/3509962/
 MinRepo access-check: 200 https://min-repo.com/wp-admin/admin-ajax.php
-MinRepo browser detail: url= https://min-repo.com/3509962/ html_bytes= 82102 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
+MinRepo browser detail: url= https://min-repo.com/3509962/ html_bytes= 82104 category_links= 46 preview= スロット差枚データ 高速・詳細レポート
  
  
  
