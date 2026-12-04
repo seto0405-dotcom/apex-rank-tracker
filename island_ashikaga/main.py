@@ -314,13 +314,13 @@ def fetch_event_info(target_date: str) -> tuple[list[str], str]:
     event_url = "https://hall-navi.com/hole_view?ec=event&hid=326082200000005010"
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
-    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\\s*[(（].*[)）])?$")
+    date_pattern = re.compile(rf"^{re.escape(date_label)}(?:\s*[(（].*[)）])?$")
 
     def parse_hall_navi(html: str) -> list[str]:
         soup = BeautifulSoup(html, "html.parser")
         lines = [
-            re.sub(r"\\s+", " ", line).strip()
-            for line in soup.get_text("\\n", strip=True).splitlines()
+            re.sub(r"\s+", " ", line).strip()
+            for line in soup.get_text("\n", strip=True).splitlines()
         ]
         start_index = next(
             (i for i, line in enumerate(lines) if date_pattern.match(line)),
@@ -330,7 +330,7 @@ def fetch_event_info(target_date: str) -> tuple[list[str], str]:
             return []
         events: list[str] = []
         for line in lines[start_index + 1:]:
-            if re.match(r"^\\d{1,2}/\\d{1,2}(?:\\s*[(（].*[)）])?$", line):
+            if re.match(r"^\d{1,2}/\d{1,2}(?:\s*[(（].*[)）])?$", line):
                 break
             if not line or line in events:
                 continue
@@ -398,9 +398,9 @@ def fetch_event_info(target_date: str) -> tuple[list[str], str]:
         )
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
-        text = soup.get_text("\\n", strip=True)
+        text = soup.get_text("\n", strip=True)
         full_date = f"{target.year}/{target.month}/{target.day}"
-        lines = [re.sub(r"\\s+", " ", line).strip() for line in text.splitlines()]
+        lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines()]
         marker = next(
             (i for i, line in enumerate(lines)
              if full_date in line and "イベントが予定されています" in line),
