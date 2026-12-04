@@ -353,6 +353,48 @@ def read_history_count(machine: str, number: int, target_date: str) -> int:
     return count
 
 
+def find_report_urls(target_dates: list[str], session: requests.Session) -> dict[str, str]:
+    """Resolve archive report URLs for many dates with one archive-page request."""
+    wanted = {
+        f"{datetime.strptime(day, '%Y-%m-%d').month}/{datetime.strptime(day, '%Y-%m-%d').day}": day
+        for day in target_dates
+    }
+    soup = get_soup(REPORT_LIST_URL, session)
+    found: dict[str, str] = {}
+    for link in soup.find_all("a", href=True):
+        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
+        for date_label, day in wanted.items():
+            pattern = re.compile(rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])")
+            if pattern.search(label):
+                url = urljoin(REPORT_LIST_URL, link["href"])
+                if "min-repo.com/" in url:
+                    found[day] = url
+    return found
+
+
+def read_history_entries(
+    machine: str, number: int, target_date: str, report_urls: dict[str, str]
+) -> list[tuple[str, str]]:
+    """Return every recorded positive date and its machine-specific MinRepo URL."""
+    end_date = datetime.strptime(target_date, "%Y-%m-%d").date()
+    start_date = end_date - timedelta(days=29)
+    entries: list[tuple[str, str]] = []
+    for offset in range(30):
+        day = (start_date + timedelta(days=offset)).isoformat()
+        path = HISTORY_DIR / f"{day}.csv"
+        if not path.exists():
+            continue
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            for old in csv.DictReader(f):
+                if old.get("machine") == machine and old.get("number") == str(number):
+                    if int(old.get("diff", "0")) > 0:
+                        report_url = report_urls.get(day)
+                        if report_url:
+                            entries.append((day, f"{report_url}?num={number}"))
+                    break
+    return entries
+
+
 def save_history(rows: list[dict], target_date: str) -> None:
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
     path = HISTORY_DIR / f"{target_date}.csv"
@@ -416,6 +458,15 @@ def main() -> None:
             })
 
     target_day_label = datetime.strptime(target, "%Y-%m-%d").strftime("%-m/%-d")
+    history_days = [
+        (datetime.strptime(target, "%Y-%m-%d").date() - timedelta(days=offset)).isoformat()
+        for offset in range(30)
+    ]
+    archive_session = requests.Session()
+    archive_session.headers.update(HEADERS)
+    report_urls = find_report_urls(history_days, archive_session)
+    report_urls[target] = report_url
+    print(f"Resolved historical report links: {len(report_urls)}/30 dates")
     # Event labels are entered manually in island_ashikaga/events.csv.
     event_items = read_manual_event_info(target)
     event_display = event_items or ["掲載情報なし"]
@@ -440,10 +491,16 @@ def main() -> None:
             lines.append("")
         lines.append(machine)
         for row in machine_rows:
-            count = read_history_count(row["machine"], row["number"], target)
+            entries = read_history_entries(
+                row["machine"], row["number"], target, report_urls
+            )
+            date_links = "　".join(
+                f"{datetime.strptime(day, '%Y-%m-%d').month}/{datetime.strptime(day, '%Y-%m-%d').day}：{url}"
+                for day, url in entries
+            )
             lines.append(
-                f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）'
-                f'　{target_day_label}：{row["graph_url"]}'
+                f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{len(entries)}回プラス差枚）'
+                f'　{date_links}'
             )
 
     lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
@@ -465,9 +522,15 @@ def main() -> None:
             md_lines.append("")
         md_lines.append(f"## {machine}")
         for row in machine_rows:
-            count = read_history_count(row["machine"], row["number"], target)
+            entries = read_history_entries(
+                row["machine"], row["number"], target, report_urls
+            )
+            linked_dates = " ".join(
+                f'「[{datetime.strptime(day, "%Y-%m-%d").month}/{datetime.strptime(day, "%Y-%m-%d").day}]({url})」'
+                for day, url in entries
+            )
             md_lines.append(
-                f'- {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚「[{target_day_label}]({row["graph_url"]})」）'
+                f'- {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{len(entries)}回プラス差枚 {linked_dates}）'
             )
     md_lines.extend(["", f"合計：{len(rows)}台", f"データ元：{source_url}"])
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
