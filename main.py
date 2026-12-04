@@ -237,7 +237,7 @@ def make_x_post(history):
 
     CHART_DIR.mkdir(parents=True, exist_ok=True)
     output = CHART_DIR / "x_post.txt"
-    output.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Created X post text: {output}")
 
 def main():
