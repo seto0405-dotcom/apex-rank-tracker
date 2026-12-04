@@ -39,7 +39,7 @@ jobs:
 
       - name: Collect yesterday's positive machines
         run: |
-          mkdir -p island_ashikaga/output
+          mkdir -p island_ashikaga/output island_ashikaga/history
           set -o pipefail
           python island_ashikaga/main.py 2>&1 | tee island_ashikaga/output/latest-run.log
 
