@@ -52,8 +52,8 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
 
 
 def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
-    """Retry the all-machine page in Chromium when plain HTTP returns an empty body."""
-    print("Retrying MinRepo with Chromium:", data_url)
+    """Open the report in Chromium and follow MinRepo's own all-machine link."""
+    print("Retrying MinRepo in Chromium by clicking the report link:", data_url)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
         try:
@@ -61,22 +61,41 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
                 locale="ja-JP",
                 timezone_id="Asia/Tokyo",
                 user_agent=HEADERS["User-Agent"],
-                extra_http_headers={"Accept-Language": HEADERS["Accept-Language"]},
+                extra_http_headers={
+                    "Accept-Language": HEADERS["Accept-Language"],
+                    "Referer": "https://min-repo.com/",
+                },
             )
             page = context.new_page()
             page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
-            page.goto(data_url, wait_until="domcontentloaded", timeout=60000)
-            page.locator("table tr td").first.wait_for(timeout=20000)
+
+            # MinRepo's own link click is intentionally used instead of directly
+            # requesting ?kishu=all; the direct request returns an empty body in CI.
+            link = page.locator('a[href*="kishu=all"]').first
+            if link.count() == 0:
+                link = page.get_by_role("link", name=re.compile("全台データ一覧")).first
+            if link.count() == 0:
+                raise RuntimeError("レポート内に「全台データ一覧」リンクが見つかりません。")
+
+            try:
+                with page.expect_navigation(wait_until="domcontentloaded", timeout=30000):
+                    link.click()
+            except Exception:
+                # Some page variants update the URL without a conventional navigation.
+                link.click(timeout=10000) if page.url == report_url else None
+
+            page.wait_for_load_state("domcontentloaded", timeout=30000)
+            page.locator("table tr td").first.wait_for(timeout=30000)
             html = page.content()
             soup = BeautifulSoup(html, "html.parser")
             row_count = sum(
                 1 for row in soup.select("table tr")
                 if len(row.find_all(["td", "th"])) >= 5
             )
-            print("MinRepo Chromium diagnostic: table_rows=", row_count)
+            print("MinRepo Chromium click diagnostic: url=", page.url, "table_rows=", row_count)
             if row_count < 300:
                 raise RuntimeError(
-                    f"Chromiumでも全台データを十分に読み取れませんでした（{row_count}行）。"
+                    f"リンククリック後も全台データを十分に読み取れませんでした（{row_count}行）。"
                 )
             return soup
         finally:
