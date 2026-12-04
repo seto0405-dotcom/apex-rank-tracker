@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 JST = timezone(timedelta(hours=9))
 # Data source: MinRepo daily report list for Island Ashikaga.
@@ -36,11 +37,6 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
     client = session or requests
     response = client.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
-    if not response.content.strip():
-        raise RuntimeError(
-            f"みんレポが空のページを返しました（status={response.status_code}）。"
-            "個別台データの自動取得がアクセス制限されている可能性があります。"
-        )
     print(
         "MinRepo HTTP diagnostic:",
         "url=", response.url,
@@ -48,7 +44,43 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
         "bytes=", len(response.content),
         "content_type=", response.headers.get("Content-Type", ""),
     )
+    if not response.content.strip():
+        raise RuntimeError(
+            f"みんレポが空のページを返しました（status={response.status_code}）。"
+        )
     return BeautifulSoup(response.content, "html.parser")
+
+
+def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
+    """Retry the all-machine page in Chromium when plain HTTP returns an empty body."""
+    print("Retrying MinRepo with Chromium:", data_url)
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+        try:
+            context = browser.new_context(
+                locale="ja-JP",
+                timezone_id="Asia/Tokyo",
+                user_agent=HEADERS["User-Agent"],
+                extra_http_headers={"Accept-Language": HEADERS["Accept-Language"]},
+            )
+            page = context.new_page()
+            page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
+            page.goto(data_url, wait_until="domcontentloaded", timeout=60000)
+            page.locator("table tr td").first.wait_for(timeout=20000)
+            html = page.content()
+            soup = BeautifulSoup(html, "html.parser")
+            row_count = sum(
+                1 for row in soup.select("table tr")
+                if len(row.find_all(["td", "th"])) >= 5
+            )
+            print("MinRepo Chromium diagnostic: table_rows=", row_count)
+            if row_count < 300:
+                raise RuntimeError(
+                    f"Chromiumでも全台データを十分に読み取れませんでした（{row_count}行）。"
+                )
+            return soup
+        finally:
+            browser.close()
 
 
 def find_report_url(target_date: str, session: requests.Session) -> str:
@@ -59,7 +91,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
 
     for link in soup.find_all("a", href=True):
         label = link.get_text(" ", strip=True)
-        if label.startswith(date_label):
+        if re.match(rf"^{re.escape(date_label)}(?:$|[\s（(])", label):
             report_url = urljoin(REPORT_LIST_URL, link["href"])
             if "min-repo.com/" in report_url:
                 return report_url
@@ -79,7 +111,11 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
     # Open the normal report first; the all-machine link may rely on its session cookies.
     get_soup(report_url, session)
     data_url = f"{report_url}?kishu=all"
-    soup = get_soup(data_url, session)
+    try:
+        soup = get_soup(data_url, session)
+    except RuntimeError as request_error:
+        print("Plain HTTP could not retrieve the all-machine page:", request_error)
+        soup = get_browser_soup(report_url, data_url)
 
     matches = []
     parsed_count = 0
