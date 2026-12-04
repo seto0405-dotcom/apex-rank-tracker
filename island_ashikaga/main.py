@@ -51,9 +51,10 @@ def get_soup(url: str, session: requests.Session | None = None) -> BeautifulSoup
     return BeautifulSoup(response.content, "html.parser")
 
 
-def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
-    """Open the report in Chromium and follow MinRepo's own all-machine link."""
-    print("Retrying MinRepo in Chromium by clicking the report link:", data_url)
+def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
+    """Use one Chromium session to pass MinRepo's access check and read machine pages."""
+    matches: list[dict] = []
+    parsed_count = 0
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
         try:
@@ -67,104 +68,103 @@ def get_browser_soup(report_url: str, data_url: str) -> BeautifulSoup:
                 },
             )
             page = context.new_page()
-            # Register the response waiter BEFORE navigation: MinRepo runs its
-            # access-check POST immediately when the short JavaScript page loads.
-            ajax_response = None
             try:
                 with page.expect_response(
                     lambda item: "admin-ajax.php" in item.url and item.request.method == "POST",
                     timeout=20000,
                 ) as ajax_info:
-                    response = page.goto(
-                        report_url, wait_until="domcontentloaded", timeout=60000
-                    )
+                    page.goto(report_url, wait_until="domcontentloaded", timeout=60000)
                 ajax_response = ajax_info.value
-                print(
-                    "MinRepo access-check diagnostic:",
-                    "ajax_status=", ajax_response.status,
-                    "ajax_url=", ajax_response.url,
-                )
+                print("MinRepo access-check:", ajax_response.status, ajax_response.url)
                 if ajax_response.ok:
-                    # The page reloads itself after the access-check POST succeeds.
                     page.wait_for_load_state("domcontentloaded", timeout=30000)
-                    page.wait_for_timeout(2000)
-            except Exception as access_error:
-                print("MinRepo access-check wait:", repr(access_error))
-                if "response" not in locals():
-                    response = None
+                    page.wait_for_timeout(1500)
+            except Exception as exc:
+                print("MinRepo access-check wait:", repr(exc))
 
-            html_before_click = page.content()
+            detail_html = page.content()
+            detail_soup = BeautifulSoup(detail_html, "html.parser")
+            links: dict[str, str] = {}
+            for anchor in detail_soup.select('a[href*="kishu="]'):
+                href = anchor.get("href", "")
+                full_url = urljoin(page.url, href)
+                query = parse_qs(urlsplit(full_url).query)
+                names = query.get("kishu", [])
+                if names and names[0].strip().lower() != "all":
+                    machine = names[0].strip()
+                    if machine:
+                        links[machine] = full_url
+
             print(
-                "MinRepo Chromium detail diagnostic:",
-                "status=", response.status if response else None,
+                "MinRepo browser detail:",
                 "url=", page.url,
-                "html_bytes=", len(html_before_click.encode("utf-8")),
-                "html_preview=", re.sub(r"\\s+", " ", html_before_click)[:600],
+                "html_bytes=", len(detail_html.encode("utf-8")),
+                "category_links=", len(links),
+                "preview=", re.sub(r"\\s+", " ", page.locator("body").inner_text()[:500]),
             )
+            if len(links) < 20:
+                raise RuntimeError(
+                    f"ブラウザで機種別リンクを取得できません（{len(links)}件）。"
+                )
 
-            # Read MinRepo's own all-machine URL after the access-check has
-            # completed, then navigate in the same browser context so its cookies
-            # are retained. The link may open a new tab, so clicking it and waiting
-            # on the original page can leave us on the detail page.
-            link = page.locator('a[href*="kishu=all"]').first
-            if link.count() == 0:
-                link = page.get_by_role("link", name=re.compile("全台データ一覧")).first
-            if link.count() == 0:
-                raise RuntimeError("レポート内に「全台データ一覧」リンクが見つかりません。")
-
-            href = link.get_attribute("href")
-            if not href:
-                raise RuntimeError("全台データ一覧リンクのURLを取得できません。")
-            all_machine_url = urljoin(page.url, href)
-            print("MinRepo all-machine link diagnostic: href=", all_machine_url)
-
-            all_response = page.goto(
-                all_machine_url, wait_until="domcontentloaded", timeout=60000
-            )
-            response_body = b""
-            response_content_type = ""
-            if all_response:
+            failed: list[str] = []
+            for index, (machine, machine_url) in enumerate(links.items(), start=1):
+                if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
+                    continue
                 try:
-                    response_body = all_response.body()
-                    response_content_type = all_response.headers.get("content-type", "")
-                except Exception as body_error:
-                    print("MinRepo all-machine response body diagnostic:", repr(body_error))
+                    response = page.goto(
+                        machine_url, wait_until="domcontentloaded", timeout=45000
+                    )
+                    if response and response.status >= 400:
+                        raise RuntimeError(f"HTTP {response.status}")
+                    page.wait_for_timeout(250)
+                    machine_soup = BeautifulSoup(page.content(), "html.parser")
+                    machine_rows = 0
+                    for table in machine_soup.find_all("table"):
+                        for tr in table.find_all("tr"):
+                            cells = tr.find_all(["td", "th"])
+                            if len(cells) < 4:
+                                continue
+                            number = parse_int(cells[0].get_text(" ", strip=True))
+                            diff = parse_int(cells[1].get_text(" ", strip=True))
+                            if number is None or diff is None or not (100 <= number <= 999):
+                                continue
+                            machine_rows += 1
+                            parsed_count += 1
+                            if diff > 0:
+                                matches.append({
+                                    "machine": machine,
+                                    "number": number,
+                                    "diff": diff,
+                                })
+                    if machine_rows == 0:
+                        raise RuntimeError("台別テーブル0件")
+                    print(
+                        f"Machine page {index}/{len(links)}: {machine} "
+                        f"rows={machine_rows}"
+                    )
+                except Exception as exc:
+                    failed.append(f"{machine}: {exc}")
+                    print("Machine page failed:", machine, repr(exc))
+
             print(
-                "MinRepo all-machine navigation diagnostic:",
-                "status=", all_response.status if all_response else None,
-                "url=", page.url,
-                "response_bytes=", len(response_body),
-                "content_type=", response_content_type,
+                "MinRepo category summary:",
+                "categories=", len(links),
+                "parsed_rows=", parsed_count,
+                "positive_rows=", len(matches),
+                "failed=", len(failed),
+                "failed_sample=", " | ".join(failed[:10]),
             )
-            page.wait_for_load_state("domcontentloaded", timeout=30000)
-            page.wait_for_timeout(5000)
-            html = page.content()
-            soup = BeautifulSoup(html, "html.parser")
-            table_count = len(soup.find_all("table"))
-            row_count = sum(
-                1 for row in soup.select("table tr")
-                if len(row.find_all(["td", "th"])) >= 5
-            )
-            body_text = page.locator("body").inner_text(timeout=10000)[:1200]
-            print(
-                "MinRepo all-machine page inspection:",
-                "title=", page.title(),
-                "html_bytes=", len(html.encode("utf-8")),
-                "table_count=", table_count,
-                "table_rows=", row_count,
-                "body_preview=", re.sub(r"\\s+", " ", body_text),
-                "html_preview=", re.sub(r"\\s+", " ", html)[:1000],
-            )
-            if row_count < 300:
+            # Some machine types are excluded, so validate against a lower
+            # threshold than the store's full 434-machine count.
+            if parsed_count < 250 or failed:
                 raise RuntimeError(
-                    f"全台データページの表を確認できません（表数={table_count}、行数={row_count}）。"
-                    "Actionsログのbody_preview/html_previewで返却内容を確認してください。"
+                    f"機種別データが不完全です（取得={parsed_count}台、"
+                    f"機種リンク={len(links)}件、失敗={len(failed)}件）。"
                 )
-            if row_count < 300:
-                raise RuntimeError(
-                    f"リンククリック後も全台データを十分に読み取れませんでした（{row_count}行）。"
-                )
-            return soup
+            unique = {(row["number"], row["machine"]): row for row in matches}
+            result = sorted(unique.values(), key=lambda row: (-row["diff"], row["number"]))
+            return result, parsed_count
         finally:
             browser.close()
 
@@ -189,95 +189,12 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
 
 
 def collect_rows(target_date: str) -> tuple[list[dict], str]:
-    """Collect each machine category separately; the ?kishu=all endpoint can be blank in Actions."""
     session = requests.Session()
     session.headers.update(HEADERS)
     report_url = find_report_url(target_date, session)
-    report_soup = get_soup(report_url, session)
-
-    # MinRepo exposes a separate ?kishu=<machine name> page for every category.
-    # Those pages contain individual machine numbers and differences even when
-    # the combined ?kishu=all page returns an empty response to GitHub Actions.
-    category_urls: dict[str, str] = {}
-    for link in report_soup.select('a[href*="kishu="]'):
-        href = link.get("href", "")
-        category_url = urljoin(report_url, href)
-        query = parse_qs(urlsplit(category_url).query)
-        machine_values = query.get("kishu", [])
-        if not machine_values:
-            continue
-        machine = machine_values[0].strip()
-        if not machine or machine.lower() == "all":
-            continue
-        category_urls[machine] = category_url
-
-    if len(category_urls) < 20:
-        raise RuntimeError(
-            f"機種別データへのリンクが少なすぎます（{len(category_urls)}件）。"
-            "レポートページの構成変更の可能性があります。"
-        )
-
-    matches: list[dict] = []
-    parsed_count = 0
-    failed_categories: list[str] = []
-
-    for index, (machine, category_url) in enumerate(category_urls.items(), start=1):
-        if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
-            print(f"Skipping excluded category: {machine}")
-            continue
-
-        try:
-            soup = get_soup(category_url, session)
-        except Exception as exc:
-            failed_categories.append(f"{machine}: {exc}")
-            continue
-
-        category_rows = 0
-        for table in soup.find_all("table"):
-            for tr in table.find_all("tr"):
-                cells = tr.find_all(["td", "th"])
-                if len(cells) < 4:
-                    continue
-
-                number = parse_int(cells[0].get_text(" ", strip=True))
-                diff = parse_int(cells[1].get_text(" ", strip=True))
-                if number is None or diff is None or not (100 <= number <= 999):
-                    continue
-
-                # The category page's first data table is per-machine data.
-                # Date/history tables do not have a numeric machine number in column 1.
-                parsed_count += 1
-                category_rows += 1
-                if diff > 0:
-                    matches.append({
-                        "machine": machine,
-                        "number": number,
-                        "diff": diff,
-                    })
-
-        if category_rows == 0:
-            failed_categories.append(f"{machine}: 台別データ0件")
-        print(
-            f"Category {index}/{len(category_urls)}: {machine} "
-            f"rows={category_rows}"
-        )
-
-    if failed_categories:
-        print("Category retrieval warnings:", " | ".join(failed_categories[:20]))
-
-    # Fail closed: never publish a partial report as if it were complete.
-    if parsed_count < 300 or failed_categories:
-        raise RuntimeError(
-            f"機種別ページから十分な台別データを取得できませんでした"
-            f"（取得={parsed_count}台、機種リンク={len(category_urls)}件、"
-            f"失敗={len(failed_categories)}件）。"
-            "不完全な集計は保存しません。"
-        )
-
-    unique = {(row["number"], row["machine"]): row for row in matches}
-    result = sorted(unique.values(), key=lambda row: (-row["diff"], row["number"]))
-    source_url = report_url + "（機種別ページを個別取得）"
-    return result, source_url
+    rows, parsed_count = get_browser_category_rows(report_url)
+    print(f"Verified individual machines: {parsed_count}")
+    return rows, report_url + "（ブラウザで機種別ページを個別取得）"
 
 
 def read_history_count(machine: str, number: int, target_date: str) -> int:
