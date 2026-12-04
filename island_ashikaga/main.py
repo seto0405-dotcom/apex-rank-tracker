@@ -13,6 +13,7 @@ JST = timezone(timedelta(hours=9))
 HALL_ID = "2923"
 BASE_URL = "https://www.slo-map.com/halls"
 OUT_DIR = Path("island_ashikaga/output")
+HISTORY_DIR = Path("island_ashikaga/history")
 EXCLUDE_KEYWORDS = ("ジャグラー", "沖ドキ", "沖ドキ!")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; IslandAshikagaDailyReport/1.0)"
@@ -69,13 +70,8 @@ def collect_rows(target_date: str) -> list[dict]:
                 continue
             if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
                 continue
-            matches.append({
-                "machine": machine,
-                "number": number,
-                "diff": diff,
-            })
+            matches.append({"machine": machine, "number": number, "diff": diff})
 
-    # Avoid duplicate rows if the site repeats a table in responsive markup.
     unique = {(r["number"], r["machine"]): r for r in matches}
     result = sorted(unique.values(), key=lambda r: (-r["diff"], r["number"]))
     if not result:
@@ -86,28 +82,69 @@ def collect_rows(target_date: str) -> list[dict]:
     return result
 
 
+def read_history_count(machine: str, number: int, target_date: str) -> int:
+    """Count positive days for this exact machine number in the 30 calendar days ending target_date."""
+    end_date = datetime.strptime(target_date, "%Y-%m-%d").date()
+    start_date = end_date - timedelta(days=29)
+    count = 0
+
+    for offset in range(30):
+        day = (start_date + timedelta(days=offset)).isoformat()
+        path = HISTORY_DIR / f"{day}.csv"
+        if not path.exists():
+            continue
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            for old in csv.DictReader(f):
+                if old.get("machine") == machine and old.get("number") == str(number):
+                    if int(old.get("diff", "0")) > 0:
+                        count += 1
+                    break
+    return count
+
+
+def save_history(rows: list[dict], target_date: str) -> None:
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    path = HISTORY_DIR / f"{target_date}.csv"
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main() -> None:
     now = datetime.now(JST)
     target = (now.date() - timedelta(days=1)).isoformat()
     url = f"{BASE_URL}/{HALL_ID}/data/{target}"
     rows = collect_rows(target)
 
+    # Save today's source rows so future runs can calculate the rolling 30-day count.
+    save_history(rows, target)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     csv_path = OUT_DIR / f"{target}.csv"
     txt_path = OUT_DIR / f"{target}.txt"
 
     with csv_path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff"])
+        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff", "positive_days_30d"])
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow({
+                **row,
+                "positive_days_30d": read_history_count(row["machine"], row["number"], target),
+            })
 
     lines = [
         f"【アイランド足利店｜{target} 前日プラス台】",
         "※差枚プラスのみ／ジャグラー・沖ドキ除外",
+        "※過去30日回数は、記録済みデータ内で同じ機種・同じ台番号がプラスだった日数",
         "",
     ]
     for row in rows:
-        lines.append(f'{row["machine"]}｜{row["number"]}番台｜+{row["diff"]:,}枚')
+        count = read_history_count(row["machine"], row["number"], target)
+        lines.extend([
+            row["machine"],
+            f'  {row["number"]}番台 +{row["diff"]:,}枚　（過去30日で{count}回プラス差枚）',
+        ])
     lines.extend(["", f"合計：{len(rows)}台", f"データ元：{url}"])
 
     txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
