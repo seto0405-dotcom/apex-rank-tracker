@@ -61,6 +61,13 @@ def collect_rows(target_date: str) -> tuple[list[dict], str]:
     report_url = find_report_url(target_date)
     data_url = f"{report_url}?kishu=all"
     soup = get_soup(data_url)
+    print(
+        "MinRepo diagnostic:",
+        "title=", soup.title.get_text(" ", strip=True) if soup.title else "(no title)",
+        "tables=", len(soup.find_all("table")),
+        "rows=", len(soup.find_all("tr")),
+        "text=", soup.get_text(" ", strip=True)[:500],
+    )
 
     matches = []
     parsed_count = 0
