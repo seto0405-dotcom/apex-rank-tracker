@@ -57,44 +57,71 @@ def find_report_url(target_date: str) -> str:
     )
 
 
+def get_reader_text(url: str) -> str:
+    """Fetch a page through Jina Reader when the origin returns an empty body."""
+    reader_url = "https://r.jina.ai/" + url
+    response = requests.get(
+        reader_url,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "IslandAshikagaDailyBot/1.0",
+        },
+        timeout=90,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    text = payload.get("data", {}).get("content", "")
+    if not text.strip():
+        raise RuntimeError(
+            f"Jina Reader returned empty content (status={response.status_code}, "
+            f"response_bytes={len(response.content)})."
+        )
+    return text
+
+
+def markdown_cell(value: str) -> str:
+    value = re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value)
+    value = re.sub(r"[*_`]", "", value)
+    return value.strip()
+
+
 def collect_rows(target_date: str) -> tuple[list[dict], str]:
     report_url = find_report_url(target_date)
     data_url = f"{report_url}?kishu=all"
-    soup = get_soup(data_url)
+    markdown = get_reader_text(data_url)
     print(
-        "MinRepo diagnostic:",
-        "title=", soup.title.get_text(" ", strip=True) if soup.title else "(no title)",
-        "tables=", len(soup.find_all("table")),
-        "rows=", len(soup.find_all("tr")),
-        "text=", soup.get_text(" ", strip=True)[:500],
+        "MinRepo Reader diagnostic:",
+        "chars=", len(markdown),
+        "preview=", markdown[:500].replace("\\n", " "),
     )
 
     matches = []
     parsed_count = 0
 
-    # The all-machine page has columns: machine, machine number, medal difference,
-    # games, and payout rate. Repeated header rows are skipped automatically.
-    for table in soup.find_all("table"):
-        for tr in table.find_all("tr"):
-            cells = tr.find_all(["td", "th"])
-            if len(cells) < 5:
-                continue
+    # Reader converts the all-machine table to Markdown pipe-separated rows.
+    # Columns: machine, machine number, medal difference, games, payout rate.
+    for line in markdown.splitlines():
+        if "|" not in line:
+            continue
+        cells = [markdown_cell(cell) for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 5:
+            continue
 
-            machine = cells[0].get_text(" ", strip=True)
-            number = parse_int(cells[1].get_text(" ", strip=True))
-            diff = parse_int(cells[2].get_text(" ", strip=True))
+        machine = cells[0]
+        number = parse_int(cells[1])
+        diff = parse_int(cells[2])
 
-            if not machine or number is None or diff is None:
-                continue
+        if not machine or number is None or diff is None:
+            continue
 
-            parsed_count += 1
+        parsed_count += 1
 
-            if diff <= 0:
-                continue
-            if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
-                continue
+        if diff <= 0:
+            continue
+        if any(keyword in machine for keyword in EXCLUDE_KEYWORDS):
+            continue
 
-            matches.append({"machine": machine, "number": number, "diff": diff})
+        matches.append({"machine": machine, "number": number, "diff": diff})
 
     # Protect against silently saving a partial page if the site's layout changes.
     if parsed_count < 300:
