@@ -285,7 +285,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
     soup = get_soup(REPORT_LIST_URL, session)
-    date_pattern = re.compile(rf"(?<!\\d){re.escape(date_label)}(?=$|[^0-9])")
+    date_pattern = re.compile(rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])")
 
     candidates: list[str] = []
     for link in soup.find_all("a", href=True):
