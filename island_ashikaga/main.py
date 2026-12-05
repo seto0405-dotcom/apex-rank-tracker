@@ -302,16 +302,34 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
             response = session.get(candidate, headers=HEADERS, timeout=30)
             response.raise_for_status()
             detail = BeautifulSoup(response.content, "html.parser")
-            heading = detail.find(["h1", "h2"])
-            title_text = " ".join(list(detail.stripped_strings)[:80])
-            if heading and "アイランド足利店" in heading.get_text(" ", strip=True):
-                if date_label in heading.get_text(" ", strip=True):
-                    print(f"Verified report date {target_date}: {candidate}")
-                    return candidate
-            if "アイランド足利店" in title_text and date_label in title_text:
-                print(f"Verified report date {target_date}: {candidate}")
+            # Prefer page-level title metadata: the visible heading can be
+            # absent or buried below navigation on MinRepo's report template.
+            title_parts = []
+            if detail.title:
+                title_parts.append(detail.title.get_text(" ", strip=True))
+            for meta in detail.find_all("meta):
+                if meta.get("property") == "og:title" or meta.get("name") == "twitter:title":
+                    if meta.get("content"):
+                        title_parts.append(meta["content"])
+            for heading in detail.find_all(["h1", "h2"]):
+                title_parts.append(heading.get_text(" ", strip=True))
+            normalized_titles = [
+                re.sub(r"\\s+", " ", value).strip()
+                for value in title_parts if value
+            ]
+            if any(
+                "アイランド足利店" in value and date_label in value
+                for value in normalized_titles
+            ):
+                print(
+                    f"Verified report date {target_date}: {candidate} "
+                    f"title={normalized_titles[:3]}"
+                )
                 return candidate
-            print(f"Rejected non-matching MinRepo report for {target_date}: {candidate}")
+            print(
+                f"Rejected MinRepo candidate for {target_date}: {candidate} "
+                f"title={normalized_titles[:5]}"
+            )
         except Exception as exc:
             print(f"Could not verify MinRepo candidate {candidate}: {exc}")
 
