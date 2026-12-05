@@ -16,6 +16,7 @@ JST = timezone(timedelta(hours=9))
 REPORT_LIST_URL = "https://min-repo.com/tag/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E8%B6%B3%E5%88%A9%E5%BA%97/"
 OUT_DIR = Path("island_ashikaga/output")
 HISTORY_DIR = Path("island_ashikaga/history")
+ALL_DATA_DIR = Path("island_ashikaga/all_machines")
 EXCLUDE_KEYWORDS = ("ジャグラー", "沖ドキ")
 HEADERS = {
     "User-Agent": (
@@ -194,12 +195,11 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                         continue
                     variety_rows += 1
                     parsed_count += 1
-                    if diff > 0:
-                        matches.append({
-                            "machine": machine,
-                            "number": number,
-                            "diff": diff,
-                        })
+                    matches.append({
+                        "machine": machine,
+                        "number": number,
+                        "diff": diff,
+                    })
             print("MinRepo variety rows:", variety_rows)
 
             failed: list[str] = []
@@ -233,12 +233,11 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                                 machine_rows = len(found_rows)
                                 for number, diff in found_rows:
                                     parsed_count += 1
-                                    if diff > 0:
-                                        matches.append({
-                                            "machine": machine,
-                                            "number": number,
-                                            "diff": diff,
-                                        })
+                                    matches.append({
+                                        "machine": machine,
+                                        "number": number,
+                                        "diff": diff,
+                                    })
                                 break
                             last_error = RuntimeError("台別テーブル0件")
                         except Exception as attempt_error:
@@ -262,7 +261,8 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
                 "MinRepo category summary:",
                 "categories=", len(links),
                 "parsed_rows=", parsed_count,
-                "positive_rows=", len(matches),
+                "positive_rows=", sum(1 for row in matches if row["diff"] > 0),
+                "all_rows=", len(matches),
                 "failed=", len(failed),
                 "failed_sample=", " | ".join(failed[:10]),
             )
@@ -565,12 +565,29 @@ def read_history_entries(
 
 
 def save_history(rows: list[dict], target_date: str) -> None:
+    """Save all collected rows; positive-day calculations filter diff > 0."""
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
     path = HISTORY_DIR / f"{target_date}.csv"
     with path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff"], extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def save_all_data(rows: list[dict], target_date: str, report_url: str) -> None:
+    """Save all collected machines, including negative and zero differences."""
+    ALL_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    path = ALL_DATA_DIR / f"{target_date}.csv"
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff", "graph_url"])
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({
+                "machine": row["machine"],
+                "number": row["number"],
+                "diff": row["diff"],
+                "graph_url": f"{report_url}?num={row['number']}",
+            })
 
 
 def main() -> None:
@@ -601,11 +618,14 @@ def main() -> None:
         ) from last_error
 
     report_url = source_url.split("（", 1)[0]
-    for row in rows:
+    all_rows = rows
+    for row in all_rows:
         row["graph_url"] = f"{report_url}?num={row['number']}"
 
-    # Save positive, non-excluded rows so future runs can calculate the rolling count.
-    save_history(rows, target)
+    # Keep the full daily dataset separate; legacy reports remain positive-only.
+    save_history(all_rows, target)
+    save_all_data(all_rows, target, report_url)
+    rows = [row for row in all_rows if row["diff"] > 0]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     csv_path = OUT_DIR / f"{target}.csv"
