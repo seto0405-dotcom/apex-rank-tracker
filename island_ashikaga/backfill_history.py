@@ -28,7 +28,7 @@ def main() -> None:
     completed = 0
     skipped = 0
     failed: list[str] = []
-    max_new_days = 5
+    max_new_days = 1
 
     # The daily collector already saves target (yesterday). Fill the previous
     # 29 calendar days so the rolling 30-day count has historical coverage.
