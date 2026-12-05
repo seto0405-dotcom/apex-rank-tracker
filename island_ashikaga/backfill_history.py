@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import time
+import csv
 
 import requests
 
@@ -27,15 +28,25 @@ def main() -> None:
     completed = 0
     skipped = 0
     failed: list[str] = []
+    max_new_days = 5
 
     # The daily collector already saves target (yesterday). Fill the previous
     # 29 calendar days so the rolling 30-day count has historical coverage.
     for offset in range(1, 30):
+        if completed >= max_new_days:
+            break
         day = (target - timedelta(days=offset)).isoformat()
         all_data_path = ALL_DATA_DIR / f"{day}.csv"
         if all_data_path.exists():
-            skipped += 1
-            continue
+            try:
+                with all_data_path.open(newline="", encoding="utf-8-sig") as f:
+                    header = next(csv.reader(f), [])
+                if "report_url" in header:
+                    skipped += 1
+                    continue
+                print(f"Rebuilding legacy/unverified all-machine file: {day}")
+            except Exception:
+                print(f"Rebuilding unreadable all-machine file: {day}")
 
         last_error: Exception | None = None
         for attempt in range(1, 4):
@@ -64,12 +75,15 @@ def main() -> None:
 
     print(
         "Historical backfill summary:",
+        f"batch_limit={max_new_days}",
         f"completed={completed}",
         f"already_present={skipped}",
         f"failed={len(failed)}",
     )
     if failed:
         print("Backfill failures:", " | ".join(failed))
+    if completed >= max_new_days:
+        print(f"Backfill paused after {max_new_days} new dates; remaining dates will be handled by later runs.")
 
 
 if __name__ == "__main__":
