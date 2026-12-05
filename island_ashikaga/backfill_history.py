@@ -29,11 +29,13 @@ def main() -> None:
     skipped = 0
     failed: list[str] = []
     max_new_days = 1
+    max_checked_days = 3
+    checked = 0
 
     # The daily collector already saves target (yesterday). Fill the previous
     # 29 calendar days so the rolling 30-day count has historical coverage.
     for offset in range(1, 30):
-        if completed >= max_new_days:
+        if completed >= max_new_days or checked >= max_checked_days:
             break
         day = (target - timedelta(days=offset)).isoformat()
         all_data_path = ALL_DATA_DIR / f"{day}.csv"
@@ -48,6 +50,7 @@ def main() -> None:
             except Exception:
                 print(f"Rebuilding unreadable all-machine file: {day}")
 
+        checked += 1
         last_error: Exception | None = None
         for attempt in range(1, 4):
             try:
@@ -76,6 +79,7 @@ def main() -> None:
     print(
         "Historical backfill summary:",
         f"batch_limit={max_new_days}",
+        f"checked_limit={max_checked_days}",
         f"completed={completed}",
         f"already_present={skipped}",
         f"failed={len(failed)}",
