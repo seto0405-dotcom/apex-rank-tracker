@@ -528,34 +528,54 @@ def read_history_count(machine: str, number: int, target_date: str) -> int:
 
 
 def find_report_urls(target_dates: list[str], session: requests.Session) -> dict[str, str]:
-    """Resolve report URLs for all requested dates from the store archive."""
+    """Resolve historical report URLs and verify each page belongs to Island Ashikaga."""
     wanted = {
         (datetime.strptime(day, "%Y-%m-%d").month,
          datetime.strptime(day, "%Y-%m-%d").day): day
         for day in target_dates
     }
     soup = get_soup(REPORT_LIST_URL, session)
-    found: dict[str, str] = {}
+    candidates: dict[str, list[str]] = {day: [] for day in target_dates}
     for link in soup.find_all("a", href=True):
         label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
-        # Archive labels look like "12/2(水)". Parse month/day explicitly;
-        # avoid fragile lookbehind expressions that can miss the anchor text.
         match = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", label)
         if not match:
             continue
-        key = (int(match.group(1)), int(match.group(2)))
-        day = wanted.get(key)
+        day = wanted.get((int(match.group(1)), int(match.group(2))))
         if not day:
             continue
         url = urljoin(REPORT_LIST_URL, link["href"])
-        if urlsplit(url).netloc.endswith("min-repo.com"):
-            found[day] = url
+        if urlsplit(url).netloc.endswith("min-repo.com") and url not in candidates[day]:
+            candidates[day].append(url)
+
+    found: dict[str, str] = {}
+    for day, urls in candidates.items():
+        date = datetime.strptime(day, "%Y-%m-%d").date()
+        date_label = f"{date.month}/{date.day}"
+        for url in urls:
+            try:
+                response = session.get(url, headers=HEADERS, timeout=20)
+                response.raise_for_status()
+                detail = BeautifulSoup(response.content, "html.parser")
+                heading = detail.find(["h1", "h2"])
+                heading_text = heading.get_text(" ", strip=True) if heading else ""
+                page_text = " ".join(detail.stripped_strings[:80])
+                if "アイランド足利店" in heading_text and date_label in heading_text:
+                    found[day] = url
+                    break
+                if "アイランド足利店" in page_text and date_label in page_text:
+                    found[day] = url
+                    break
+                print(f"Rejected non-Island report for {day}: {url}")
+            except Exception as exc:
+                print(f"Could not verify historical report for {day}: {url}: {exc}")
+        if day not in found:
+            print(f"No verified Island Ashikaga report for {day}")
     print(
-        f"Resolved historical report links: {len(found)}/{len(target_dates)} dates",
+        f"Verified historical report links: {len(found)}/{len(target_dates)} dates",
         "missing=", ",".join(day for day in target_dates if day not in found),
     )
     return found
-
 
 def read_history_entries(
     machine: str, number: int, target_date: str, report_urls: dict[str, str]
