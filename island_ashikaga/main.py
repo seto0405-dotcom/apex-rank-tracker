@@ -350,15 +350,24 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
     """Find the exact date's report and verify its hall, using Chromium as fallback."""
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
-    soup = get_soup(REPORT_LIST_URL, session)
+    # Use the date-filtered Tochigi ranking page instead of the hall archive.
+    # The hall archive can return an empty response from GitHub Actions even when
+    # individual report pages remain available.
+    ranking_url = (
+        "https://min-repo.com/ranking/?chihou=%E6%A0%83%E6%9C%A8%E7%9C%8C"
+        f"&date={target_date}"
+    )
+    soup = get_soup(ranking_url, session)
     date_pattern = re.compile(rf"(?<!\\d){re.escape(date_label)}(?=$|[^0-9])")
 
     candidates: list[str] = []
     for link in soup.find_all("a", href=True):
         label = re.sub(r"\\s+", "", link.get_text(" ", strip=True))
+        if date_pattern.search(label) and "アイランド足利店" not in label:
+            continue
         if not date_pattern.search(label):
             continue
-        candidate = urljoin(REPORT_LIST_URL, link["href"])
+        candidate = urljoin(ranking_url, link["href"])
         if urlsplit(candidate).netloc.endswith("min-repo.com") and candidate not in candidates:
             candidates.append(candidate)
 
@@ -612,47 +621,57 @@ def read_history_count(machine: str, number: int, target_date: str) -> int:
 
 
 def find_report_urls(target_dates: list[str], session: requests.Session) -> dict[str, str]:
-    """Resolve historical report URLs and verify each page belongs to Island Ashikaga."""
-    wanted = {
-        (datetime.strptime(day, "%Y-%m-%d").month,
-         datetime.strptime(day, "%Y-%m-%d").day): day
-        for day in target_dates
-    }
-    soup = get_soup(REPORT_LIST_URL, session)
-    candidates: dict[str, list[str]] = {day: [] for day in target_dates}
-    for link in soup.find_all("a", href=True):
-        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
-        match = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", label)
-        if not match:
-            continue
-        day = wanted.get((int(match.group(1)), int(match.group(2))))
-        if not day:
-            continue
-        url = urljoin(REPORT_LIST_URL, link["href"])
-        if urlsplit(url).netloc.endswith("min-repo.com") and url not in candidates[day]:
-            candidates[day].append(url)
-
+    """Resolve historical report URLs from date-filtered prefecture pages and verify each hall."""
     found: dict[str, str] = {}
-    for day, urls in candidates.items():
+    for day in target_dates:
         date = datetime.strptime(day, "%Y-%m-%d").date()
         date_label = f"{date.month}/{date.day}"
-        for url in urls:
+        ranking_url = (
+            "https://min-repo.com/ranking/?chihou=%E6%A0%83%E6%9C%A8%E7%9C%8C"
+            f"&date={day}"
+        )
+        try:
+            soup = get_soup(ranking_url, session)
+        except Exception as exc:
+            print(f"Could not load date-filtered ranking for {day}: {exc!r}")
+            continue
+
+        candidates: list[str] = []
+        for link in soup.find_all("a", href=True):
+            label = re.sub(r"\\s+", "", link.get_text(" ", strip=True))
+            if date_label not in label or "アイランド足利店" not in label:
+                continue
+            url = urljoin(ranking_url, link["href"])
+            if urlsplit(url).netloc.endswith("min-repo.com") and url not in candidates:
+                candidates.append(url)
+
+        for url in candidates:
+            verified = False
             try:
                 response = session.get(url, headers=HEADERS, timeout=20)
                 response.raise_for_status()
                 detail = BeautifulSoup(response.content, "html.parser")
-                heading = detail.find(["h1", "h2"])
-                heading_text = heading.get_text(" ", strip=True) if heading else ""
-                page_text = " ".join(detail.stripped_strings[:80])
-                if "アイランド足利店" in heading_text and date_label in heading_text:
-                    found[day] = url
-                    break
-                if "アイランド足利店" in page_text and date_label in page_text:
-                    found[day] = url
-                    break
-                print(f"Rejected non-Island report for {day}: {url}")
+                parts = []
+                if detail.title:
+                    parts.append(detail.title.get_text(" ", strip=True))
+                parts.extend(h.get_text(" ", strip=True) for h in detail.find_all(["h1", "h2"]))
+                page_text = " ".join(detail.stripped_strings[:100])
+                verified = any(
+                    "アイランド足利店" in part and date_label in part for part in parts
+                ) or ("アイランド足利店" in page_text and date_label in page_text)
             except Exception as exc:
-                print(f"Could not verify historical report for {day}: {url}: {exc}")
+                print(f"HTTP verification unavailable for historical report {day}: {url}: {exc!r}")
+
+            if not verified:
+                verified, titles = verify_report_page_in_browser(url, date_label)
+                print(f"Historical Chromium verification {day}: {verified} {titles[:3]}")
+
+            if verified:
+                found[day] = url
+                print(f"Verified historical report {day}: {url}")
+                break
+            print(f"Rejected non-Island report for {day}: {url}")
+
         if day not in found:
             print(f"No verified Island Ashikaga report for {day}")
     print(
