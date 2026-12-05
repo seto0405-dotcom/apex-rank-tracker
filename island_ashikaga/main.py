@@ -307,7 +307,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
             title_parts = []
             if detail.title:
                 title_parts.append(detail.title.get_text(" ", strip=True))
-            for meta in detail.find_all("meta):
+            for meta in detail.find_all("meta"):
                 if meta.get("property") == "og:title" or meta.get("name") == "twitter:title":
                     if meta.get("content"):
                         title_parts.append(meta["content"])
