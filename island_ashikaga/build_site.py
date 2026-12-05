@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import csv
+import html
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import markdown
@@ -10,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 REPORT_DIR = ROOT / "output"
 SITE_DIR = ROOT.parent / "site"
 REPORTS_DIR = SITE_DIR / "reports"
+ALL_DATA_DIR = ROOT / "all_machines"
+ALL_DIR = SITE_DIR / "all"
 
 CSS = """
 :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e5eaf1;--accent:#2563eb;--green:#07834e}
@@ -48,7 +52,78 @@ def page(title: str, body: str) -> str:
 <title>{title}</title><meta name="description" content="アイランド足利店の差枚プラス台レポート">
 <style>{CSS}</style></head><body>{body}</body></html>"""
 
+
+def build_all_data_pages() -> str:
+    """Create daily full-machine tables with rolling 30-day graph links."""
+    ALL_DIR.mkdir(parents=True, exist_ok=True)
+    files = sorted(ALL_DATA_DIR.glob("????-??-??.csv"), reverse=True)
+    rows_by_day: dict[str, list[dict[str, str]]] = {}
+    history: dict[tuple[str, str], list[tuple[str, int, str]]] = {}
+    for path in files:
+        day = path.stem
+        rows = []
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            for item in csv.DictReader(f):
+                try:
+                    number = str(int(item["number"]))
+                    diff = int(item["diff"])
+                except (KeyError, ValueError):
+                    continue
+                row = {"machine": item.get("machine", ""), "number": number,
+                       "diff": str(diff), "graph_url": item.get("graph_url", "")}
+                rows.append(row)
+                history.setdefault((row["machine"], number), []).append(
+                    (day, diff, row["graph_url"])
+                )
+        rows_by_day[day] = rows
+
+    cards = []
+    for day, rows in rows_by_day.items():
+        pretty = date.fromisoformat(day).strftime("%Y年%-m月%-d日")
+        cards.append(
+            f'<a class="report-link" href="all/{day}.html"><strong>{pretty}</strong>'
+            f'<span>取得 {len(rows)}台 ／ 全台データを見る →</span></a>'
+        )
+        start = (date.fromisoformat(day) - timedelta(days=29)).isoformat()
+        table_rows = []
+        for row in sorted(rows, key=lambda value: int(value["number"])):
+            key = (row["machine"], row["number"])
+            links = []
+            for hist_day, diff, url in sorted(history.get(key, [])):
+                if start <= hist_day <= day and url:
+                    label = date.fromisoformat(hist_day).strftime("%-m/%-d")
+                    links.append(
+                        f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">'
+                        f'{label} {diff:+,}枚</a>'
+                    )
+            diff = int(row["diff"])
+            diff_text = f"{diff:+,}枚" if diff else "0枚"
+            table_rows.append(
+                "<tr>"
+                f'<td>{html.escape(row["number"])}番台</td>'
+                f'<td>{html.escape(row["machine"])}</td>'
+                f'<td style="text-align:right;white-space:nowrap">{diff_text}</td>'
+                f'<td>{" ".join(links) if links else "履歴なし"}</td>'
+                "</tr>"
+            )
+        body = f"""<header><div class="wrap"><h1>アイランド足利店｜全台差枚データ</h1><p>{pretty}</p></div></header>
+<main><nav><a class="back" href="../index.html">← 日付一覧へ戻る</a></nav>
+<section class="panel"><h2>{pretty}の台別データ</h2>
+<p class="meta">プラス・マイナス・0枚を掲載。同じ台の過去30日のリンクから各日のグラフを開けます。ジャグラー・沖ドキは集計対象外です。</p>
+<div style="overflow-x:auto"><table><thead><tr><th>台番号</th><th>機種</th><th>差枚</th><th>過去30日のグラフ</th></tr></thead><tbody>{"".join(table_rows)}</tbody></table></div>
+</section></main><footer>データ元：みんレポ</footer>"""
+        (ALL_DIR / f"{day}.html").write_text(
+            page(f"{pretty}｜全台差枚データ", body), encoding="utf-8"
+        )
+    return (
+        '<section class="panel"><h2>全台データ（プラス・マイナス・0枚）</h2>'
+        '<p class="meta">日付を選ぶと台別差枚と、同じ台の過去30日分のグラフリンクを確認できます。</p>'
+        f'<div class="report-list">{"".join(cards) or "<p class=meta>全台データはまだありません。</p>"}</div>'
+        '<p class="meta">※みんレポで取得できた機種・台が対象です。ジャグラー・沖ドキは除外しています。</p></section>'
+    )
+
 def main() -> None:
+    all_data_section = build_all_data_pages()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     reports = sorted(REPORT_DIR.glob("????-??-??.md"), reverse=True)
     cards = []
@@ -114,7 +189,8 @@ def main() -> None:
     body = f"""<header><div class="wrap"><h1>アイランド足利店｜差枚データ</h1><p>日付ごとの差枚プラス台レポート</p></div></header>
 <main><section class="panel"><h2>レポート一覧</h2><p class="meta">日付を選ぶと、その日の機種別・台番号別の結果と過去30日のプラス履歴を確認できます。</p>
 <div class="report-list">{cards_html}</div></section>
-<section class="panel"><p class="meta">※集計対象は取得できた機種・台のみです。ジャグラー・沖ドキは除外しています。数値やグラフの詳細は各参照元をご確認ください。</p></section></main>
+{all_data_section}
+<section class="panel"><p class="meta">※プラス台レポートと全台データは別ページで管理しています。数値やグラフの詳細は各参照元をご確認ください。</p></section></main>
 <footer>Island Ashikaga Slot Data</footer>"""
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "index.html").write_text(page("アイランド足利店｜差枚データ", body), encoding="utf-8")
