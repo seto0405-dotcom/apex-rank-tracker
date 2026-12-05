@@ -314,7 +314,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
             for heading in detail.find_all(["h1", "h2"]):
                 title_parts.append(heading.get_text(" ", strip=True))
             normalized_titles = [
-                re.sub(r"\\s+", " ", value).strip()
+                re.sub(r"\s+", " ", value).strip()
                 for value in title_parts if value
             ]
             if any(
