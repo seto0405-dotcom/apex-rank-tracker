@@ -281,26 +281,42 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
 
 
 def find_report_url(target_date: str, session: requests.Session) -> str:
-    """Find the exact day's report from the Island Ashikaga report list."""
+    """Find the exact date's report and verify that its hall is Island Ashikaga."""
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
     soup = get_soup(REPORT_LIST_URL, session)
+    date_pattern = re.compile(rf"(?<!\\d){re.escape(date_label)}(?=$|[^0-9])")
 
-    # Archive links are commonly rendered as 【11/13(金)】, so do not
-    # require the date to be the first character of the anchor text.
-    date_pattern = re.compile(
-        rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])"
-    )
+    candidates: list[str] = []
     for link in soup.find_all("a", href=True):
-        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
-        if date_pattern.search(label):
-            report_url = urljoin(REPORT_LIST_URL, link["href"])
-            if "min-repo.com/" in report_url:
-                print(f"Matched report date {target_date}: {label} -> {report_url}")
-                return report_url
+        label = re.sub(r"\\s+", "", link.get_text(" ", strip=True))
+        if not date_pattern.search(label):
+            continue
+        candidate = urljoin(REPORT_LIST_URL, link["href"])
+        if "min-repo.com/" in candidate and candidate not in candidates:
+            candidates.append(candidate)
+
+    # Date alone is not enough: the archive page can contain links to other halls.
+    for candidate in candidates:
+        try:
+            response = session.get(candidate, headers=HEADERS, timeout=30)
+            response.raise_for_status()
+            detail = BeautifulSoup(response.content, "html.parser")
+            heading = detail.find(["h1", "h2"])
+            title_text = " ".join(detail.stripped_strings[:80])
+            if heading and "アイランド足利店" in heading.get_text(" ", strip=True):
+                if date_label in heading.get_text(" ", strip=True):
+                    print(f"Verified report date {target_date}: {candidate}")
+                    return candidate
+            if "アイランド足利店" in title_text and date_label in title_text:
+                print(f"Verified report date {target_date}: {candidate}")
+                return candidate
+            print(f"Rejected non-matching MinRepo report for {target_date}: {candidate}")
+        except Exception as exc:
+            print(f"Could not verify MinRepo candidate {candidate}: {exc}")
 
     raise RuntimeError(
-        f"みんレポ一覧で{target_date}のリンクを検出できませんでした。"
+        f"みんレポ一覧で{target_date}のアイランド足利店レポートを確認できませんでした。"
     )
 
 
