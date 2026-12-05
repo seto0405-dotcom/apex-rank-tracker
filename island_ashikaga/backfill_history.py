@@ -7,9 +7,11 @@ import requests
 
 from main import (
     HEADERS,
+    ALL_DATA_DIR,
     HISTORY_DIR,
     find_report_url,
     get_browser_category_rows,
+    save_all_data,
     save_history,
 )
 
@@ -30,8 +32,8 @@ def main() -> None:
     # 29 calendar days so the rolling 30-day count has historical coverage.
     for offset in range(1, 30):
         day = (target - timedelta(days=offset)).isoformat()
-        history_path = HISTORY_DIR / f"{day}.csv"
-        if history_path.exists():
+        all_data_path = ALL_DATA_DIR / f"{day}.csv"
+        if all_data_path.exists():
             skipped += 1
             continue
 
@@ -41,9 +43,11 @@ def main() -> None:
                 report_url = find_report_url(day, session)
                 rows, parsed_count = get_browser_category_rows(report_url)
                 save_history(rows, day)
+                save_all_data(rows, day, report_url)
                 completed += 1
                 print(
-                    f"Backfilled {day}: positive_rows={len(rows)}, "
+                    f"Backfilled {day}: all_rows={len(rows)}, "
+                    f"positive_rows={sum(1 for row in rows if row['diff'] > 0)}, "
                     f"parsed_rows={parsed_count}, attempt={attempt}"
                 )
                 last_error = None
