@@ -45,19 +45,22 @@ jobs:
       - name: Install Markdown renderer
         run: pip install markdown
 
-      # Build the previous 29 days of history BEFORE today's report so that
-      # positive_days_30d is calculated from the complete available history.
+      # Publish the latest daily report first; historical backfill must not block it.
+      - name: Collect yesterday's positive machines
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          python island_ashikaga/main.py 2>&1 | tee island_ashikaga/output/latest-run.log
+
+      # Backfill only after the daily report; cap this optional step.
       - name: Backfill missing history for the previous 29 days
+        continue-on-error: true
+        timeout-minutes: 10
         run: |
           mkdir -p island_ashikaga/output island_ashikaga/history
           set -o pipefail
-          python island_ashikaga/backfill_history.py 2>&1 | tee island_ashikaga/output/latest-run.log
-
-      - name: Collect yesterday's positive machines
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          python island_ashikaga/main.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
+          python island_ashikaga/backfill_history.py 2>&1 | tee -a island_ashikaga/output/latest-run.log
 
       - name: Build website from daily Markdown reports
         run: python island_ashikaga/build_site.py
