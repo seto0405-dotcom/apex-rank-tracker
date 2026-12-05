@@ -47,7 +47,6 @@ jobs:
 
       # Publish the latest daily report first; historical backfill must not block it.
       - name: Collect yesterday's positive machines
-        continue-on-error: true
         timeout-minutes: 10
         run: |
           set -o pipefail
