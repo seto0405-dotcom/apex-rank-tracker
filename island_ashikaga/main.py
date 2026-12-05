@@ -280,58 +280,124 @@ def get_browser_category_rows(report_url: str) -> tuple[list[dict], int]:
             browser.close()
 
 
+def verify_report_page_in_browser(candidate: str, date_label: str) -> tuple[bool, list[str]]:
+    """Verify the report using Chromium when the plain HTTP response is incomplete."""
+    titles: list[str] = []
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+        try:
+            context = browser.new_context(
+                locale="ja-JP",
+                timezone_id="Asia/Tokyo",
+                user_agent=HEADERS["User-Agent"],
+                extra_http_headers={
+                    "Accept-Language": HEADERS["Accept-Language"],
+                    "Referer": "https://min-repo.com/",
+                },
+            )
+            page = context.new_page()
+            try:
+                page.goto(candidate, wait_until="domcontentloaded", timeout=60000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=12000)
+                except Exception:
+                    pass
+                # Some MinRepo pages expose the report only after their AJAX access check.
+                try:
+                    with page.expect_response(
+                        lambda item: "admin-ajax.php" in item.url
+                        and item.request.method == "POST",
+                        timeout=10000,
+                    ) as ajax_info:
+                        page.reload(wait_until="domcontentloaded", timeout=60000)
+                    print("MinRepo report browser access-check:", ajax_info.value.status)
+                except Exception as exc:
+                    print("MinRepo report browser access-check wait:", repr(exc))
+                for attempt in range(3):
+                    page.wait_for_timeout(1200 * (attempt + 1))
+                    title = page.title().strip()
+                    if title:
+                        titles.append(title)
+                    html = page.content()
+                    soup = BeautifulSoup(html, "html.parser")
+                    for meta in soup.find_all("meta"):
+                        if meta.get("property") in {"og:title", "og:description"} or meta.get("name") in {"twitter:title", "description"}:
+                            value = (meta.get("content") or "").strip()
+                            if value:
+                                titles.append(value)
+                    for heading in soup.find_all(["h1", "h2"]):
+                        value = heading.get_text(" ", strip=True)
+                        if value:
+                            titles.append(value)
+                    body_text = re.sub(r"\\s+", " ", page.locator("body").inner_text()).strip()
+                    # Restrict body matching to the opening section to avoid matching
+                    # unrelated recommendations or footer links.
+                    if body_text:
+                        titles.append(body_text[:1800])
+                    normalized = [re.sub(r"\\s+", " ", value).strip() for value in titles]
+                    if any("アイランド足利店" in value and date_label in value for value in normalized):
+                        return True, normalized[:8]
+                    if attempt < 2:
+                        page.reload(wait_until="domcontentloaded", timeout=60000)
+            except Exception as exc:
+                print(f"MinRepo Chromium verification failed for {candidate}: {exc!r}")
+            return False, titles[:8]
+        finally:
+            browser.close()
+
+
 def find_report_url(target_date: str, session: requests.Session) -> str:
-    """Find the exact date's report and verify that its hall is Island Ashikaga."""
+    """Find the exact date's report and verify its hall, using Chromium as fallback."""
     target = datetime.strptime(target_date, "%Y-%m-%d").date()
     date_label = f"{target.month}/{target.day}"
     soup = get_soup(REPORT_LIST_URL, session)
-    date_pattern = re.compile(rf"(?<!\d){re.escape(date_label)}(?=$|[^0-9])")
+    date_pattern = re.compile(rf"(?<!\\d){re.escape(date_label)}(?=$|[^0-9])")
 
     candidates: list[str] = []
     for link in soup.find_all("a", href=True):
-        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
+        label = re.sub(r"\\s+", "", link.get_text(" ", strip=True))
         if not date_pattern.search(label):
             continue
         candidate = urljoin(REPORT_LIST_URL, link["href"])
-        if "min-repo.com/" in candidate and candidate not in candidates:
+        if urlsplit(candidate).netloc.endswith("min-repo.com") and candidate not in candidates:
             candidates.append(candidate)
 
-    # Date alone is not enough: the archive page can contain links to other halls.
+    # A date-only archive match is unsafe: other halls may appear in the same list.
+    # First inspect HTTP metadata; if MinRepo returns an incomplete access-check page,
+    # use the same Chromium path that successfully loads the machine detail pages.
     for candidate in candidates:
+        title_parts: list[str] = []
         try:
             response = session.get(candidate, headers=HEADERS, timeout=30)
             response.raise_for_status()
             detail = BeautifulSoup(response.content, "html.parser")
-            # Prefer page-level title metadata: the visible heading can be
-            # absent or buried below navigation on MinRepo's report template.
-            title_parts = []
             if detail.title:
                 title_parts.append(detail.title.get_text(" ", strip=True))
             for meta in detail.find_all("meta"):
-                if meta.get("property") == "og:title" or meta.get("name") == "twitter:title":
-                    if meta.get("content"):
-                        title_parts.append(meta["content"])
+                if meta.get("property") in {"og:title", "og:description"} or meta.get("name") in {"twitter:title", "description"}:
+                    value = (meta.get("content") or "").strip()
+                    if value:
+                        title_parts.append(value)
             for heading in detail.find_all(["h1", "h2"]):
                 title_parts.append(heading.get_text(" ", strip=True))
-            normalized_titles = [
-                re.sub(r"\s+", " ", value).strip()
-                for value in title_parts if value
-            ]
-            if any(
-                "アイランド足利店" in value and date_label in value
-                for value in normalized_titles
-            ):
-                print(
-                    f"Verified report date {target_date}: {candidate} "
-                    f"title={normalized_titles[:3]}"
-                )
+            normalized = [re.sub(r"\\s+", " ", value).strip() for value in title_parts if value]
+            if any("アイランド足利店" in value and date_label in value for value in normalized):
+                print(f"Verified report date {target_date} via HTTP: {candidate} title={normalized[:3]}")
                 return candidate
-            print(
-                f"Rejected MinRepo candidate for {target_date}: {candidate} "
-                f"title={normalized_titles[:5]}"
-            )
         except Exception as exc:
-            print(f"Could not verify MinRepo candidate {candidate}: {exc}")
+            print(f"MinRepo HTTP verification unavailable for {candidate}: {exc!r}")
+
+        browser_ok, browser_titles = verify_report_page_in_browser(candidate, date_label)
+        if browser_ok:
+            print(
+                f"Verified report date {target_date} via Chromium: {candidate} "
+                f"title={browser_titles[:3]}"
+            )
+            return candidate
+        print(
+            f"Rejected MinRepo candidate for {target_date}: {candidate} "
+            f"http_title={title_parts[:3]} browser_title={browser_titles[:5]}"
+        )
 
     raise RuntimeError(
         f"みんレポ一覧で{target_date}のアイランド足利店レポートを確認できませんでした。"
