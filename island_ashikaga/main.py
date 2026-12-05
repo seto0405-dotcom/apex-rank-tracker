@@ -655,7 +655,7 @@ def find_report_urls(target_dates: list[str], session: requests.Session) -> dict
                 if detail.title:
                     parts.append(detail.title.get_text(" ", strip=True))
                 parts.extend(h.get_text(" ", strip=True) for h in detail.find_all(["h1", "h2"]))
-                page_text = " ".join(detail.stripped_strings[:100])
+                page_text = " ".join(list(detail.stripped_strings)[:100])
                 verified = any(
                     "アイランド足利店" in part and date_label in part for part in parts
                 ) or ("アイランド足利店" in page_text and date_label in page_text)
