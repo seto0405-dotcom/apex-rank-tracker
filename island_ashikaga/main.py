@@ -289,7 +289,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
 
     candidates: list[str] = []
     for link in soup.find_all("a", href=True):
-        label = re.sub(r"\\s+", "", link.get_text(" ", strip=True))
+        label = re.sub(r"\s+", "", link.get_text(" ", strip=True))
         if not date_pattern.search(label):
             continue
         candidate = urljoin(REPORT_LIST_URL, link["href"])
@@ -595,7 +595,7 @@ def save_all_data(rows: list[dict], target_date: str, report_url: str) -> None:
     ALL_DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = ALL_DATA_DIR / f"{target_date}.csv"
     with path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff", "graph_url"])
+        writer = csv.DictWriter(f, fieldnames=["machine", "number", "diff", "graph_url", "report_url"])
         writer.writeheader()
         for row in rows:
             writer.writerow({
@@ -603,6 +603,7 @@ def save_all_data(rows: list[dict], target_date: str, report_url: str) -> None:
                 "number": row["number"],
                 "diff": row["diff"],
                 "graph_url": f"{report_url}?num={row['number']}",
+                "report_url": report_url,
             })
 
 
