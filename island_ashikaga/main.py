@@ -787,15 +787,10 @@ def main() -> None:
             })
 
     target_day_label = datetime.strptime(target, "%Y-%m-%d").strftime("%-m/%-d")
-    history_days = [
-        (datetime.strptime(target, "%Y-%m-%d").date() - timedelta(days=offset)).isoformat()
-        for offset in range(30)
-    ]
-    archive_session = requests.Session()
-    archive_session.headers.update(HEADERS)
-    report_urls = find_report_urls(history_days, archive_session)
-    report_urls[target] = report_url
-    print(f"Resolved historical report links: {len(report_urls)}/30 dates")
+    # Keep the daily publishing path fast. Historical report URL resolution is
+    # handled by the separately time-limited backfill workflow, not every day.
+    report_urls = {target: report_url}
+    print("Daily report URL resolved; historical URL lookup deferred to backfill.")
     # Event labels are entered manually in island_ashikaga/events.csv.
     event_items = read_manual_event_info(target)
     event_display = event_items or ["掲載情報なし"]
