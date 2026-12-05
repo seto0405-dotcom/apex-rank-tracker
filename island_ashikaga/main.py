@@ -303,7 +303,7 @@ def find_report_url(target_date: str, session: requests.Session) -> str:
             response.raise_for_status()
             detail = BeautifulSoup(response.content, "html.parser")
             heading = detail.find(["h1", "h2"])
-            title_text = " ".join(detail.stripped_strings[:80])
+            title_text = " ".join(list(detail.stripped_strings)[:80])
             if heading and "アイランド足利店" in heading.get_text(" ", strip=True):
                 if date_label in heading.get_text(" ", strip=True):
                     print(f"Verified report date {target_date}: {candidate}")
